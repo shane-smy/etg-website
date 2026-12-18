@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['SportsActivityLocation', 'LocalBusiness'],
+  name: 'Embrace The Grind BJJ',
+  alternateName: 'ETG',
+  url: 'https://www.etgbjj.co.uk',
+  telephone: '+447855554284',
+  email: 'embracethegrindbjj@gmail.com',
+  foundingDate: '2016',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '11 Bailey Close, Hadleigh Road Industrial Estate',
+    addressLocality: 'Ipswich',
+    addressRegion: 'Suffolk',
+    postalCode: 'IP2 0UD',
+    addressCountry: 'GB',
+  },
+  sameAs: ['https://www.instagram.com/etg_the_church/', 'https://www.facebook.com/PMAIpswich'],
+};
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <!-- Preview site: keep out of search results until launch -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0E0E0E" />
+  <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={`${Astro.site}${base.slice(1)}/images/hero.webp`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+  <slot />
+</body>
+</html>
