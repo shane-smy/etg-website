@@ -17,7 +17,7 @@ const doors = [
     { img: 'k1', name: 'K1 and Boxing', tag: 'All levels', blurb: 'Kickboxing and boxing skills, pad work and conditioning.', when: 'K1 Mon and Wed 6:30pm, Boxing Tue 6:30pm' },
   ]},
   { id: 'kids', label: 'Kids', classes: [
-    { img: 'kidsjj', name: 'Kids Jiu-Jitsu', tag: 'Ages 3 to 15', blurb: 'A structured belt syllabus that builds confidence, discipline and real self-defence.', when: 'Mon 5pm, Sat 11am' },
+    { img: 'kidsjj', name: 'Kids Jiu-Jitsu', tag: 'Ages 3 to 15', blurb: 'A structured belt syllabus that builds confidence, discipline and real self-defence, taught by DBS-checked coaches.', when: 'Mon 5pm, Sat 11am' },
     { img: 'kidsmma', name: 'Kids MMA', tag: 'Kids', blurb: 'Fun, safe striking and grappling games that grow coordination and focus.', when: 'Tue and Thu 5:30pm' },
     { img: 'kidswr', name: 'Kids Wrestling', tag: 'Kids', blurb: 'Takedowns, balance and strength, coached by Dennisa.', when: 'Wed and Fri 5pm' },
   ]},
@@ -81,7 +81,7 @@ const faqs = [
   { q: 'What age can my child start?', a: 'Kids classes run from age 3 to 15, so every child trains safely with others of a similar size and level.' },
   { q: 'What should I wear to my first class?', a: 'Comfortable sportswear: shorts or leggings and a t-shirt. No shoes on the mats, and please remove jewellery.' },
   { q: 'Is it safe? I don\'t want to get hurt.', a: 'Safety comes first. Beginners learn the basics before any live training, partners are matched by size and experience, and you can tap to stop at any moment.' },
-  { q: 'Is it safe for kids?', a: 'Yes. Kids train with others of a similar age and size, with coaches watching every pair. The focus is on control, respect and fun.' },
+  { q: 'Is it safe for kids?', a: 'Yes. Every ETG coach is DBS checked. Kids train with others of a similar age and size, with coaches watching every pair. The focus is on control, respect and fun.' },
   { q: 'Can I just try one class before committing?', a: 'Yes. Your first session is free, with no contract and no pressure. Come along, meet the team and decide afterwards.' },
   { q: 'I\'m visiting Ipswich. Can I drop in?', a: 'Travelling grapplers are welcome. A drop-in session is £10, booked through TeamUp.' },
   { q: 'Is there a women-only option?', a: 'Yes. Ladies Only Fitness runs every Monday at 5:40pm. Women-only Jiu-Jitsu sessions run most alternate weekends and are arranged through a WhatsApp group, so message Jason on 07855 554284 to join. Women are also welcome in every adult class.' },
@@ -125,7 +125,7 @@ const faqs = [
       <a class="btn btn-ghost btn-lg" href="#timetable">See this week's classes</a>
     </div>
     <p style="margin:22px 0 0;font-size:16px;color:var(--soft)"><span style="color:var(--gold);letter-spacing:3px" aria-hidden="true">★★★★★</span> <strong>5.0</strong> from 50 Google reviews</p>
-    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)">Beginners welcome · Kids from age 3 · Women-only sessions · No contract to try</p>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)">Beginners welcome · Kids from age 3 · All coaches DBS checked · Women-only sessions · No contract to try</p>
   </div>
 </section>
 
@@ -218,7 +218,8 @@ const faqs = [
       <p style="margin:0;font-size:18px;line-height:1.6;color:var(--soft)">He also founded Band Of Brothers, a men's mental health group that uses Jiu-Jitsu to help men open up and ask for help.</p>
     </div>
   </div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:56px">
+  <p style="margin:56px 0 0;font-size:16px;color:var(--soft)"><strong style="color:var(--gold)">✓ Every ETG coach is DBS checked.</strong> Your child is in safe, vetted hands in every class.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px">
     {coaches.map((c) => (
       <div class="card" style="padding:16px;border-radius:14px">
         {c.img
