@@ -42,3 +42,10 @@ details[open] .plus{transform:rotate(45deg)}
   .section{padding-top:80px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plus{transition:none}}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#121212;padding:18px 0}
+.marquee-track{display:flex;width:max-content;font-size:28px;white-space:nowrap;animation:marq 40s linear infinite}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.fl input,.fl select,.fl textarea{font:16px Inter,sans-serif;color:var(--text);background:#0E0E0E;border:1px solid #3A3A3A;border-radius:10px;padding:12px 14px;min-height:48px}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}

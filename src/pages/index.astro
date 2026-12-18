@@ -46,10 +46,32 @@ const coaches = [
 ];
 
 const plans = [
-  { name: 'Adult unlimited', price: '£75', note: 'Every adult class: Jiu-Jitsu, grappling, MMA, striking, boxing and conditioning.', hi: true },
+  { name: 'Adult unlimited', badge: 'Most popular', price: '£75', note: 'Every adult class: Jiu-Jitsu, grappling, MMA, striking, boxing and conditioning.', hi: true },
   { name: 'Kids unlimited', price: '£50', note: 'Every kids class: Jiu-Jitsu, MMA and wrestling.' },
   { name: 'Family', price: '£140', note: 'One adult and two children. Train together, grow together.' },
   { name: 'Ladies Only Fitness', price: '£30', note: 'Your weekly Monday 5:40pm session with Karen.' },
+];
+
+const disciplines = ['Brazilian Jiu-Jitsu','No-Gi','MMA','K1','Boxing','Wrestling','Kids classes','Women only','Fight conditioning'];
+
+const changes = {
+  kids: [
+    { t: 'Confidence that shows', d: 'Kids learn to stand tall, look people in the eye and speak up for themselves, at school and beyond.' },
+    { t: 'Focus and discipline', d: 'A belt syllabus gives them clear goals, and the focus they build on the mat follows them home.' },
+    { t: 'Friends and fitness', d: 'Active, screen-free time with a team that cheers each other on.' },
+  ],
+  adults: [
+    { t: 'Fitter without the boredom', d: 'Every class is a full-body workout, and you will be learning too much to watch the clock.' },
+    { t: 'Real self-defence', d: 'Techniques that work whatever your size, tested safely with a partner.' },
+    { t: 'A team behind you', d: 'Training partners who notice when you miss a session. Many members say ETG became a second family.' },
+  ],
+};
+
+const reviews = [
+  { q: 'Amazing gym, great community atmosphere. Coach Jason is really welcoming and patient with newcomers.', n: 'Andy Knowles' },
+  { q: 'Unbelievably good place to be and to learn. Started as a complete beginner and was made to feel very welcome.', n: 'Jake Lensen' },
+  { q: 'What a gym. Super welcoming, Jason and Michaela are such amazing people, would recommend to anyone!', n: 'L P' },
+  { q: 'Amazing quality gym. Proper training and a coach that can pass on his wisdom to others. Proud member.', n: 'Chloe G' },
 ];
 
 const faqs = [
@@ -57,11 +79,21 @@ const faqs = [
   { q: 'Am I too old to start?', a: 'Never. We have members of all ages, and everyone learns at their own pace.' },
   { q: 'What age can my child start?', a: 'Kids classes run from age 3 to 15, so every child trains safely with others of a similar size and level.' },
   { q: 'What should I wear to my first class?', a: 'Comfortable sportswear: shorts or leggings and a t-shirt. No shoes on the mats, and please remove jewellery.' },
+  { q: 'Is it safe? I don\'t want to get hurt.', a: 'Safety comes first. Beginners learn the basics before any live training, partners are matched by size and experience, and you can tap to stop at any moment.' },
+  { q: 'Is it safe for kids?', a: 'Yes. Kids train with others of a similar age and size, with coaches watching every pair. The focus is on control, respect and fun.' },
+  { q: 'Can I just try one class before committing?', a: 'Yes. Your first session is free, with no contract and no pressure. Come along, meet the team and decide afterwards.' },
+  { q: 'I\'m visiting Ipswich. Can I drop in?', a: 'Travelling grapplers are welcome. A drop-in session is £10, booked through TeamUp.' },
   { q: 'Is there a women-only option?', a: 'Yes. Ladies Only Fitness runs every Monday at 5:40pm, and women are welcome in every adult class.' },
 ];
 ---
 <Base title="BJJ, MMA and Kids Martial Arts in Ipswich | Embrace The Grind" description="Brazilian Jiu-Jitsu, No-Gi, MMA, K1 and boxing for adults, kids aged 3 to 15 and women in Ipswich, Suffolk. Your first class is free.">
 
+<div style="background:var(--gold);color:var(--ink);font-size:13px;font-weight:600">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px">
+    <span>22 classes a week, Monday to Saturday · Hadleigh Road, Ipswich</span>
+    <a href={PHONE} style="color:var(--ink);text-decoration:none">Call Jason: 07855 554284</a>
+  </div>
+</div>
 <header class="header">
   <div class="wrap">
     <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)">
@@ -91,8 +123,11 @@ const faqs = [
       <a class="btn btn-gold btn-lg" href="#book">Book your free class</a>
       <a class="btn btn-ghost btn-lg" href="#timetable">See this week's classes</a>
     </div>
+    <p style="margin:22px 0 0;font-size:14px;color:var(--muted)">Beginners welcome · Kids from age 3 · Women-only sessions · No contract to try</p>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{[...disciplines, ...disciplines].map((d) => <span class="disp">{d}<span style="color:var(--gold);margin:0 28px">/</span></span>)}</div></div>
 
 <section id="classes" class="wrap" style="padding-top:96px">
   <p class="eyebrow">Find your class</p>
@@ -126,6 +161,26 @@ const faqs = [
     <div><div class="disp" style="font-size:52px;color:var(--gold)">60+</div><div style="color:var(--muted);font-size:15px">Years of combined coaching experience</div></div>
     <div><div class="disp" style="font-size:52px;color:var(--gold)">3–15</div><div style="color:var(--muted);font-size:15px">Ages for our kids classes</div></div>
   </div>
+</section>
+
+<section class="wrap" style="padding-top:96px">
+  <p class="eyebrow">Why people train here</p>
+  <h2 class="disp h2">Changes you'll notice</h2>
+  <div role="tablist" aria-label="Changes for" style="display:flex;gap:10px;margin-bottom:28px">
+    <button class="pill" role="tab" id="chg-kids" aria-controls="chgp-kids" aria-selected="true" data-chg="kids">For your child</button>
+    <button class="pill" role="tab" id="chg-adults" aria-controls="chgp-adults" aria-selected="false" data-chg="adults">For you</button>
+  </div>
+  {Object.entries(changes).map(([k, items], i) => (
+    <div role="tabpanel" id={`chgp-${k}`} aria-labelledby={`chg-${k}`} hidden={i !== 0} class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      {items.map((c, n) => (
+        <div class="card" style="padding:28px">
+          <div class="disp" style="font-size:36px;color:var(--gold)">0{n + 1}</div>
+          <h3 style="margin:10px 0 8px;font-size:20px">{c.t}</h3>
+          <p style="margin:0;color:var(--muted);font-size:16px">{c.d}</p>
+        </div>
+      ))}
+    </div>
+  ))}
 </section>
 
 <section id="timetable" class="wrap" style="padding-top:96px">
@@ -174,6 +229,34 @@ const faqs = [
   </div>
 </section>
 
+<section class="wrap section">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px">
+    <div><p class="eyebrow">Don't just take our word for it</p><h2 class="disp h2" style="margin-bottom:0">What members say</h2></div>
+    <a class="btn btn-ghost" href="https://www.google.com/search?q=Embrace+The+Grind+Ipswich" target="_blank" rel="noopener">Read our Google reviews</a>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+    {reviews.map((r) => (
+      <figure class="card" style="margin:0;padding:26px;display:flex;flex-direction:column;gap:14px">
+        <div style="color:var(--gold);letter-spacing:3px" aria-label="5 stars">★★★★★</div>
+        <blockquote style="margin:0;font-size:17px;line-height:1.6;flex-grow:1">“{r.q}”</blockquote>
+        <figcaption style="color:var(--muted);font-size:14px;font-weight:600">{r.n}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="card" style="padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;align-items:center;background:#121212">
+    <div>
+      <p class="eyebrow">More than a gym</p>
+      <h2 class="disp h2" style="margin-bottom:16px">Band Of Brothers</h2>
+      <p style="margin:0 0 14px;font-size:17px;color:var(--soft)">Jason founded Band Of Brothers to tackle the stigma around men's mental health. Through Jiu-Jitsu, men find a place to train, talk and ask for help.</p>
+      <p style="margin:0;font-size:17px;color:var(--soft)">It is the same idea behind everything at ETG: a community that has each other's back, on and off the mat.</p>
+    </div>
+    <img src={img('cond')} alt="ETG members together after training" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px" />
+  </div>
+</section>
+
 <section id="book" class="wrap section">
   <div style="background:var(--gold);color:var(--ink);border-radius:24px;padding:clamp(32px,5vw,56px)">
     <h2 class="disp" style="margin:0 0 10px;font-size:clamp(40px,5vw,56px);line-height:1">Your first class is free</h2>
@@ -185,6 +268,7 @@ const faqs = [
     </ol>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
       <a class="btn btn-lg" href={BOOK} target="_blank" rel="noopener" style="background:var(--ink);color:var(--text)">Book your free session</a>
+      <a class="btn btn-lg" href={SCHEDULE} target="_blank" rel="noopener" style="border-color:var(--ink);color:var(--ink)">Book a free kids class</a>
       <a class="btn btn-lg" href={PHONE} style="border-color:var(--ink);color:var(--ink)">Call Jason: 07855 554284</a>
     </div>
   </div>
@@ -196,13 +280,32 @@ const faqs = [
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
     {plans.map((p) => (
       <div class="card" style={`padding:26px;${p.hi ? 'background:#1F1A10;border:1.5px solid var(--gold)' : ''}`}>
-        <div style="font-weight:700;font-size:17px">{p.name}</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-weight:700;font-size:17px">{p.name}</span>{p.badge && <span class="tag">{p.badge}</span>}</div>
         <div style="margin:14px 0 6px"><span class="disp" style="font-size:52px">{p.price}</span><span style="color:var(--muted);font-size:15px"> /month</span></div>
         <p style="margin:0;color:var(--muted);font-size:15px">{p.note}</p>
       </div>
     ))}
   </div>
   <p style="margin:18px 0 0;font-size:15px;color:var(--muted)">Also: student £50, two siblings £80, adult and child £100, drop-in £10. <a href={BOOK} target="_blank" rel="noopener">See all memberships</a></p>
+</section>
+
+<section id="enquire" class="wrap section">
+  <div class="card" style="padding:clamp(28px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px">
+    <div>
+      <p class="eyebrow">Not ready to book?</p>
+      <h2 class="disp h2" style="margin-bottom:14px">Ask us anything</h2>
+      <p style="margin:0;color:var(--muted);font-size:17px">Tell us who is training and we'll get back to you, usually the same day. Or call Jason on <a href={PHONE}>07855 554284</a>.</p>
+    </div>
+    <form id="enq" class="grid" style="gap:14px">
+      <label class="fl">Who is training?
+        <select name="who" required><option value="">Choose one</option><option>Me (adult)</option><option>My child</option><option>Women-only fitness</option><option>Family</option></select>
+      </label>
+      <label class="fl">Your name<input name="name" required autocomplete="name" /></label>
+      <label class="fl">Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+      <label class="fl">Anything we should know? (optional)<textarea name="msg" rows="3"></textarea></label>
+      <button class="btn btn-gold" type="submit">Send enquiry</button>
+    </form>
+  </div>
 </section>
 
 <section class="wrap section">
@@ -263,6 +366,13 @@ const faqs = [
     return show;
   }
   const showDoor = tabs('tab', 'panel-');
+  tabs('chg', 'chgp-');
+  document.getElementById('enq')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target as HTMLFormElement);
+    const body = `Who is training: ${f.get('who')}\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\n\n${f.get('msg') || ''}`;
+    location.href = `mailto:embracethegrindbjj@gmail.com?subject=${encodeURIComponent('Website enquiry: ' + f.get('who'))}&body=${encodeURIComponent(body)}`;
+  });
   tabs('day', 'dpanel-')(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()] === 'Sun' ? 'Mon' : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()]);
   document.querySelectorAll<HTMLAnchorElement>('[data-door]').forEach((a) => a.addEventListener('click', () => showDoor(a.dataset.door!)));
 </script>
