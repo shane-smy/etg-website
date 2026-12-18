@@ -7,6 +7,7 @@ const TEAMUP = 'https://goteamup.com/p/7770129-embrace-the-grind/c';
 const BOOK = `${TEAMUP}/memberships`;
 const SCHEDULE = `${TEAMUP}/schedule`;
 const PHONE = 'tel:+447855554284';
+const WHATSAPP = 'https://wa.me/447855554284?text=' + encodeURIComponent("Hi Jason, I'd like to try a class at ETG.");
 
 const doors = [
   { id: 'adults', label: 'Adults', classes: [
@@ -271,6 +272,7 @@ const faqs = [
       <a class="btn btn-lg" href={BOOK} target="_blank" rel="noopener" style="background:var(--ink);color:var(--text)">Book your free session</a>
       <a class="btn btn-lg" href={SCHEDULE} target="_blank" rel="noopener" style="border-color:var(--ink);color:var(--ink)">Book a free kids class</a>
       <a class="btn btn-lg" href={PHONE} style="border-color:var(--ink);color:var(--ink)">Call Jason: 07855 554284</a>
+      <a class="btn btn-lg" href={WHATSAPP} target="_blank" rel="noopener" style="border-color:var(--ink);color:var(--ink)">WhatsApp Jason</a>
     </div>
   </div>
 </section>
@@ -330,6 +332,7 @@ const faqs = [
       <p style="font-size:16px;color:var(--muted)">Easy to reach from Ipswich town centre, Sproughton, Hadleigh, Felixstowe and Woodbridge.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
         <a class="btn btn-gold" href={PHONE}>Call 07855 554284</a>
+        <a class="btn btn-ghost" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn btn-ghost" href="mailto:embracethegrindbjj@gmail.com">Email us</a>
         <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Embrace+The+Grind+11+Bailey+Close+Ipswich+IP2+0UD" target="_blank" rel="noopener">Directions</a>
       </div>
@@ -352,6 +355,7 @@ const faqs = [
 
 <div class="mbar">
   <a class="btn btn-gold" href="#book">Book free class</a>
+  <a class="btn btn-ghost" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
   <a class="btn btn-ghost" href={PHONE}>Call</a>
 </div>
 
