@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BookBand from '../../components/BookBand.astro';
+import PostCards from '../../components/PostCards.astro';
+import { url, img, PHONE, PHONE_TEXT, WHATSAPP } from '../../data/site';
+import { posts, fmtDate, postLinks, type Post } from '../../data/posts';
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Post };
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const more = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+const links = postLinks(p.slug);
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
+  datePublished: p.date, image: abs(`/images/${p.image}.webp`), mainEntityOfPage: abs(`/post/${p.slug}/`),
+  author: { '@type': 'Organization', name: 'Embrace The Grind' },
+  publisher: { '@type': 'Organization', name: 'Embrace The Grind BJJ', logo: { '@type': 'ImageObject', url: abs('/images/logo.png') } },
+}, {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ['Blog', '/blog/'], [p.title, '']].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: abs(href) } : {}) })),
+}];
+---
+<Base title={`${p.title} | ETG Ipswich`} description={p.description} extraSchema={schema}>
+  <Header />
+  <main id="top">
+    <article class="wrap" style="padding-top:56px">
+      <div style="max-width:820px;margin:0 auto">
+        <ol class="crumbs" aria-label="Breadcrumb"><li><a href={url('/')}>Home</a></li><li><a href={url('/blog/')}>Blog</a></li></ol>
+        <p class="eyebrow">ETG blog · <time datetime={p.date}>{fmtDate(p.date)}</time></p>
+        <h1 class="disp" style="margin:14px 0 28px;font-size:clamp(34px,5vw,60px);line-height:1.02">{p.title}</h1>
+        <img src={img(p.image)} alt={p.alt} width={p.w} height={p.h} fetchpriority="high" style={`width:100%;${p.w < 800 ? `max-width:${Math.round(p.w * 1.6)}px;` : ''}height:auto;border-radius:18px;margin-bottom:40px`} />
+        <div class="prose" style="max-width:none">
+          {p.blocks.map((b) =>
+            b.t === 'h2' ? <h2 set:html={b.html} />
+            : b.t === 'ul' ? <ul>{b.items.map((i) => <li set:html={i} />)}</ul>
+            : b.t === 'cta' ? <p><strong>{b.html}</strong> by calling Jason on <a href={PHONE}>{PHONE_TEXT}</a>, or <a href={WHATSAPP} target="_blank" rel="noopener">message him on WhatsApp</a>.</p>
+            : <p set:html={b.html} />)}
+          <p style="margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:16px">Related: {links.map((l, i) => <>{i > 0 && ' · '}<a href={url(l.href)}>{l.label}</a></>)}</p>
+        </div>
+      </div>
+    </article>
+    <section class="wrap section">
+      <p class="eyebrow">Keep reading</p>
+      <h2 class="disp h2">More from the blog</h2>
+      <PostCards items={more} level="h3" />
+    </section>
+    <BookBand />
+  </main>
+  <Footer />
+</Base>

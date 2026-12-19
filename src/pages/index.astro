@@ -7,6 +7,8 @@ import Faqs from '../components/Faqs.astro';
 import Enquiry from '../components/Enquiry.astro';
 import ClassCards from '../components/ClassCards.astro';
 import CoachCards from '../components/CoachCards.astro';
+import PostCards from '../components/PostCards.astro';
+import { posts } from '../data/posts';
 import { url, img, doors, week, plans, reviews, faqs, classLinks, SCHEDULE, PHONE, WHATSAPP, MAPS, GOOGLE_REVIEWS, RATING, EMAIL } from '../data/site';
 
 const homePlans = plans.filter((p) => p.home);
@@ -177,6 +179,14 @@ const changes = {
 
 <Faqs items={faqs} />
 <p class="wrap" style="margin-top:18px"><a href={url('/faq/')} style="font-weight:700">All questions and answers →</a></p>
+
+<section class="wrap section">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px">
+    <div><p class="eyebrow">From the blog</p><h2 class="disp h2" style="margin-bottom:0">Advice from the mats</h2></div>
+    <a class="btn btn-ghost" href={url('/blog/')}>All articles</a>
+  </div>
+  <PostCards items={posts.slice(0, 3)} level="h3" />
+</section>
 
 <section class="wrap section">
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px">
