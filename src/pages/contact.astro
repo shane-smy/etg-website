@@ -1,7 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import Enquiry from '../components/Enquiry.astro';
-import { PHONE, PHONE_TEXT, EMAIL, WHATSAPP, MAPS, areas, url } from '../data/site';
+import { PHONE, PHONE_TEXT, EMAIL, WHATSAPP, MAPS, TIKTOK, INSTAGRAM, FACEBOOK, areas, url } from '../data/site';
 ---
 <Page title="Contact and Find Us | Embrace The Grind BJJ, Ipswich IP2 0UD"
   description="Find Embrace The Grind at 11 Bailey Close, Hadleigh Road Industrial Estate, Ipswich IP2 0UD. Call or WhatsApp Jason on 07855 554284."
@@ -14,6 +14,7 @@ import { PHONE, PHONE_TEXT, EMAIL, WHATSAPP, MAPS, areas, url } from '../data/si
         <h2 class="disp h2" style="margin-top:0;margin-bottom:20px">The Church</h2>
         <address style="font-style:normal;font-size:18px;line-height:1.7;color:var(--soft)">Embrace The Grind<br />11 Bailey Close<br />Hadleigh Road Industrial Estate<br />Ipswich, Suffolk IP2 0UD</address>
         <p style="font-size:17px;color:var(--soft);line-height:1.8">Phone: <a href={PHONE}>{PHONE_TEXT}</a> (Jason)<br />Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p style="font-size:17px;color:var(--soft)">Follow us: <a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a> · <a href={TIKTOK} target="_blank" rel="noopener">TikTok</a> · <a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></p>
         <p style="font-size:16px;color:var(--muted)">Classes run Monday to Saturday. See the <a href={url('/timetable/')}>timetable</a> for times.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
           <a class="btn btn-gold" href={PHONE}>Call {PHONE_TEXT}</a>

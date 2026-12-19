@@ -12,6 +12,10 @@ export const EMAIL = 'embracethegrindbjj@gmail.com';
 export const WHATSAPP = 'https://wa.me/447855554284?text=' + encodeURIComponent("Hi Jason, I'd like to try a class at ETG.");
 export const MAPS = 'https://www.google.com/maps/search/?api=1&query=Embrace+The+Grind+11+Bailey+Close+Ipswich+IP2+0UD';
 export const GOOGLE_REVIEWS = 'https://www.google.com/search?q=Embrace+The+Grind+Ipswich';
+export const TIKTOK_HANDLE = 'embracethegrind.ipswich';
+export const TIKTOK = `https://www.tiktok.com/@${TIKTOK_HANDLE}`;
+export const INSTAGRAM = 'https://www.instagram.com/etg_the_church/';
+export const FACEBOOK = 'https://www.facebook.com/PMAIpswich';
 export const RATING = { score: '5.0', count: 50 };
 
 export type Faq = { q: string; a: string };

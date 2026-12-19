@@ -8,6 +8,7 @@ import Enquiry from '../components/Enquiry.astro';
 import ClassCards from '../components/ClassCards.astro';
 import CoachCards from '../components/CoachCards.astro';
 import PostCards from '../components/PostCards.astro';
+import TikTok from '../components/TikTok.astro';
 import { posts } from '../data/posts';
 import { url, img, doors, week, plans, reviews, faqs, classLinks, SCHEDULE, PHONE, WHATSAPP, MAPS, GOOGLE_REVIEWS, RATING, EMAIL } from '../data/site';
 
@@ -179,6 +180,8 @@ const changes = {
 
 <Faqs items={faqs} />
 <p class="wrap" style="margin-top:18px"><a href={url('/faq/')} style="font-weight:700">All questions and answers →</a></p>
+
+<TikTok />
 
 <section class="wrap section">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px">

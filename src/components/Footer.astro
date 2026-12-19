@@ -1,5 +1,5 @@
 ---
-import { url, nav, doors, TEAMUP, PHONE, PHONE_TEXT, EMAIL, WHATSAPP } from '../data/site';
+import { url, nav, doors, TEAMUP, TIKTOK, INSTAGRAM, FACEBOOK, PHONE, PHONE_TEXT, EMAIL, WHATSAPP } from '../data/site';
 const adult = doors[0].classes;
 const kids = doors[1].classes;
 ---
@@ -39,8 +39,9 @@ const kids = doors[1].classes;
   <div class="wrap footer-base">
     <div>© Embrace The Grind BJJ, Ipswich. Preview site.</div>
     <div style="display:flex;gap:20px;flex-wrap:wrap">
-      <a href="https://www.instagram.com/etg_the_church/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/PMAIpswich" target="_blank" rel="noopener">Facebook</a>
+      <a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a>
+      <a href={TIKTOK} target="_blank" rel="noopener">TikTok</a>
+      <a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a>
       <a href={`${TEAMUP}/account`} target="_blank" rel="noopener">Members login</a>
     </div>
   </div>
