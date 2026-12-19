@@ -1,0 +1,59 @@
+---
+import Page from '../layouts/Page.astro';
+import ClassCards from '../components/ClassCards.astro';
+import CoachCards from '../components/CoachCards.astro';
+import { classes, type ClassPage } from '../data/classes';
+import { url, timesFor, doors, SCHEDULE } from '../data/site';
+export function getStaticPaths() {
+  return classes.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: ClassPage };
+const times = timesFor(c.match);
+const hub = c.group === 'kids' ? { label: 'Kids classes', href: '/kids/' } : { label: 'Adult classes', href: '/adults/' };
+const allCards = doors.flatMap((d) => d.classes);
+const related = c.related.map((s) => allCards.find((k) => k.href === `/${s}/`)!).filter(Boolean);
+const coachNames = [...new Set(times.flatMap((t) => t.coach.split(' and ')).filter((n) => n !== 'ETG coach'))];
+---
+<Page title={c.title} description={c.description} crumbs={[hub]} eyebrow={c.eyebrow} h1={c.h1} intro={c.intro}
+  image={c.img || undefined} imageAlt={c.imgAlt} faqs={c.faqs} faqHeading={`${c.name}: common questions`}
+  secondary={{ label: 'See class times', href: '#times' }}>
+  <section class="wrap section">
+    <div class="split">
+      <div class="prose">
+        {c.body.map((b) => (<><h2>{b.h}</h2>{b.p.map((p) => <p>{p}</p>)}</>))}
+        <h2>What to expect in class</h2>
+        <ul>{c.expect.map((e) => <li>{e}</li>)}</ul>
+        <p>New to the gym? Read <a href={url('/first-class/')}>what happens at your first class</a>.</p>
+      </div>
+      <aside class="card side" id="times">
+        <h2>{c.name} times</h2>
+        <ul class="times">
+          {times.map((t) => <li><span><strong>{t.day}</strong> {t.time}</span><span>{t.coach}</span></li>)}
+        </ul>
+        <dl>
+          <dt>Level</dt><dd>{c.level}</dd>
+          <dt>What to wear</dt><dd>{c.wear}</dd>
+          <dt>Where</dt><dd>11 Bailey Close, Hadleigh Road Industrial Estate, Ipswich IP2 0UD</dd>
+          <dt>Price</dt><dd>First class free. <a href={url('/prices/')}>See memberships</a></dd>
+        </dl>
+        <div style="display:grid;gap:10px;margin-top:22px">
+          <a class="btn btn-gold" href={SCHEDULE} target="_blank" rel="noopener">Book on TeamUp</a>
+          <a class="btn btn-ghost" href={url('/timetable/')}>Full timetable</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  {coachNames.length > 0 && (
+    <section class="wrap section">
+      <p class="eyebrow">Your coaches</p>
+      <h2 class="disp h2">Who teaches {c.name}</h2>
+      <CoachCards names={coachNames} />
+      <p style="margin:18px 0 0;font-size:15px;color:var(--muted)"><strong style="color:var(--gold)">✓ Every ETG coach is DBS checked.</strong> <a href={url('/coaches/')}>Meet the whole team</a></p>
+    </section>
+  )}
+  <section class="wrap section">
+    <p class="eyebrow">Keep exploring</p>
+    <h2 class="disp h2">Related classes</h2>
+    <ClassCards cards={related} />
+  </section>
+</Page>

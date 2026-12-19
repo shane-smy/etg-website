@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import ClassCards from '../components/ClassCards.astro';
+import { doors, url, faqs } from '../data/site';
+const pick = faqs.filter((f) => /fit or have|too old|wear|hurt|just try/.test(f.q));
+---
+<Page title="Adult Martial Arts Classes Ipswich | BJJ, MMA, Kickboxing, Boxing | ETG"
+  description="Adult martial arts classes in Ipswich: Brazilian Jiu-Jitsu, No-Gi grappling, MMA, K1 kickboxing, boxing and fitness. Beginners welcome. First class free."
+  eyebrow="Adult classes · Ipswich" h1="Adult martial arts classes in Ipswich"
+  intro="Six disciplines under one roof, from 5:30am to 9pm, Monday to Saturday. Every class welcomes beginners, and one membership covers them all."
+  image="bjj" imageAlt="Adult class training at ETG Ipswich" faqs={pick} secondary={{ label: 'See the timetable', href: '/timetable/' }}>
+  <section class="wrap section">
+    <p class="eyebrow">Pick your discipline</p>
+    <h2 class="disp h2">Adult classes</h2>
+    <ClassCards cards={doors[0].classes} />
+  </section>
+  <section class="wrap section">
+    <div class="prose">
+      <h2>Not sure where to start?</h2>
+      <p>Most new members start with <a href={url('/bjj-ipswich/')}>Brazilian Jiu-Jitsu</a> or <a href={url('/no-gi-grappling-ipswich/')}>No-Gi Grappling</a> if they want to grapple, and <a href={url('/kickboxing-ipswich/')}>K1</a> or <a href={url('/boxing-ipswich/')}>boxing</a> if they want to strike. If fitness is the goal, try <a href={url('/fitness-ipswich/')}>Fight Conditioning</a>. Once you have the basics, <a href={url('/mma-ipswich/')}>MMA</a> brings it all together.</p>
+      <p>You do not need to be fit, young or experienced. Techniques are adapted to your pace, partners are matched by size and level, and your first class is free. Read <a href={url('/first-class/')}>what to expect at your first class</a>.</p>
+      <h2>One membership, every class</h2>
+      <p>Adult unlimited membership is £75 a month and covers every adult class on the timetable. There is a student rate, a family membership and a £10 drop-in for visitors. <a href={url('/prices/')}>See all prices</a>.</p>
+      <h2>Women at ETG</h2>
+      <p>Women train in every adult class. We also run Ladies Only Fitness every Monday and women-only Jiu-Jitsu sessions most alternate weekends. <a href={url('/women/')}>More about women's training at ETG</a>.</p>
+    </div>
+  </section>
+</Page>

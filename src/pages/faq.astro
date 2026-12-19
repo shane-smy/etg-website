@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import { faqs, moreFaqs, url } from '../data/site';
+const all = [...faqs, ...moreFaqs];
+---
+<Page title="FAQ | BJJ, MMA and Kids Classes in Ipswich | Embrace The Grind"
+  description="Answers to common questions about training at Embrace The Grind in Ipswich: beginners, kids, safety, kit, prices, women-only classes and booking."
+  eyebrow="Questions" h1="Frequently asked questions"
+  intro="Everything people ask before their first class. If your question is not here, call or WhatsApp Jason on 07855 554284."
+  faqs={all} faqHeading="Your questions answered" secondary={{ label: 'Contact us', href: '/contact/' }}>
+</Page>

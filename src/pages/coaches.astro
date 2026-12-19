@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import { coaches, img } from '../data/site';
+---
+<Page title="Coaches | BJJ Black Belts and Pro MMA Coaching in Ipswich | ETG"
+  description="Meet the Embrace The Grind coaching team in Ipswich: three BJJ black belts, a former professional MMA fighter and specialist boxing, wrestling and fitness coaches. All DBS checked."
+  eyebrow="The team" h1="Meet the ETG coaches"
+  intro="Three Brazilian Jiu-Jitsu black belts, a former professional MMA fighter and specialist coaches for boxing, wrestling and fitness. Together they bring more than 60 years of martial arts experience."
+  secondary={{ label: 'See the timetable', href: '/timetable/' }}>
+  <section class="wrap section">
+    <p style="margin:0 0 28px;font-size:17px;color:var(--soft)"><strong style="color:var(--gold)">✓ Every ETG coach is DBS checked.</strong> Your child is in safe, vetted hands in every class.</p>
+    <div class="grid" style="gap:24px">
+      {coaches.map((c) => (
+        <article class="card" style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;align-items:start">
+          {c.img
+            ? <img src={img(c.img)} alt={`${c.name}, ${c.role} at ETG Ipswich`} loading="lazy" style={`width:100%;max-width:340px;aspect-ratio:4/5;border-radius:12px;object-fit:cover;object-position:${c.pos}`} />
+            : <div class="ph" style="width:100%;max-width:340px;aspect-ratio:4/5;border-radius:12px">Photo coming soon</div>}
+          <div style="grid-column:span 2;min-width:0">
+            <h2 class="disp" style="margin:0;font-size:36px">{c.name}</h2>
+            <p style="margin:6px 0 16px;color:var(--gold);font-weight:700">{c.role}</p>
+            {c.bio.map((b) => <p style="margin:0 0 14px;font-size:17px;line-height:1.65;color:var(--soft)">{b}</p>)}
+            <p style="margin:0;font-size:15px;color:var(--muted)"><strong style="color:var(--text)">Teaches:</strong> {c.teaches}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Page>

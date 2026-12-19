@@ -1,0 +1,20 @@
+---
+import { BOOK, SCHEDULE, PHONE, PHONE_TEXT, WHATSAPP, url } from '../data/site';
+---
+<section id="book" class="wrap section">
+  <div style="background:var(--gold);color:var(--ink);border-radius:24px;padding:clamp(32px,5vw,56px)">
+    <h2 class="disp" style="margin:0 0 10px;font-size:clamp(40px,5vw,56px);line-height:1">Your first class is free</h2>
+    <p style="margin:0 0 36px;font-size:18px;max-width:640px">Three steps, no commitment. Come and see if ETG is for you. <a href={url('/first-class/')} style="color:var(--ink);font-weight:700">What to expect at your first class</a></p>
+    <ol class="grid" style="list-style:none;margin:0 0 36px;padding:0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
+      <li><div class="disp" style="font-size:40px">01</div><div style="font-weight:700;font-size:18px;margin:6px 0 4px">Pick a class</div><div style="font-size:15px">Choose any adult, kids or women's class on the timetable.</div></li>
+      <li><div class="disp" style="font-size:40px">02</div><div style="font-weight:700;font-size:18px;margin:6px 0 4px">Turn up in sportswear</div><div style="font-size:15px">Shorts and a t-shirt are fine. Arrive 10 minutes early.</div></li>
+      <li><div class="disp" style="font-size:40px">03</div><div style="font-weight:700;font-size:18px;margin:6px 0 4px">Train with a coach</div><div style="font-size:15px">A coach looks after you from warm-up to the end.</div></li>
+    </ol>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="btn btn-lg" href={BOOK} target="_blank" rel="noopener" style="background:var(--ink);color:var(--text)">Book your free session</a>
+      <a class="btn btn-lg" href={SCHEDULE} target="_blank" rel="noopener" style="border-color:var(--ink);color:var(--ink)">Book a free kids class</a>
+      <a class="btn btn-lg" href={PHONE} style="border-color:var(--ink);color:var(--ink)">Call Jason: {PHONE_TEXT}</a>
+      <a class="btn btn-lg" href={WHATSAPP} target="_blank" rel="noopener" style="border-color:var(--ink);color:var(--ink)">WhatsApp Jason</a>
+    </div>
+  </div>
+</section>

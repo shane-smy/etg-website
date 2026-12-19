@@ -1,0 +1,32 @@
+---
+import { url, nav, PHONE, PHONE_TEXT, base } from '../data/site';
+const here = Astro.url.pathname;
+const active = (href: string) => here.startsWith(url(href));
+---
+<div class="topbar">
+  <div class="wrap">
+    <span>22 classes a week, Monday to Saturday · Hadleigh Road, Ipswich</span>
+    <a href={PHONE}>Call Jason: {PHONE_TEXT}</a>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap">
+    <a href={url('/')} class="brand">
+      <img src={`${base}/images/logo.png`} alt="ETG gorilla logo" width="52" height="52" />
+      <span class="disp">Embrace The Grind</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => <a href={url(n.href)} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <a class="btn btn-gold hide-sm" href="#book">Book a free class</a>
+    <details class="mnav">
+      <summary aria-label="Menu">Menu</summary>
+      <nav aria-label="Mobile">
+        {nav.map((n) => <a href={url(n.href)}>{n.label}</a>)}
+        <a href={url('/first-class/')}>Your first class</a>
+        <a href={url('/faq/')}>FAQ</a>
+        <a href={url('/contact/')}>Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>

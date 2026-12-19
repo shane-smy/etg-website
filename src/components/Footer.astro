@@ -1,0 +1,51 @@
+---
+import { url, nav, doors, TEAMUP, PHONE, PHONE_TEXT, EMAIL, WHATSAPP } from '../data/site';
+const adult = doors[0].classes;
+const kids = doors[1].classes;
+---
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="disp" style="font-size:22px;color:var(--text)">Embrace The Grind</div>
+      <address>11 Bailey Close<br />Hadleigh Road Industrial Estate<br />Ipswich, Suffolk IP2 0UD</address>
+      <p><a href={PHONE}>{PHONE_TEXT}</a><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    </div>
+    <div>
+      <h2>Adult classes</h2>
+      <ul>
+        <li><a href={url('/adults/')}>All adult classes</a></li>
+        {adult.map((c) => <li><a href={url(c.href)}>{c.name} Ipswich</a></li>)}
+        <li><a href={url('/women/')}>Women at ETG</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Kids classes</h2>
+      <ul>
+        <li><a href={url('/kids/')}>All kids classes</a></li>
+        {kids.map((c) => <li><a href={url(c.href)}>{c.name} Ipswich</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>The gym</h2>
+      <ul>
+        {nav.slice(3).map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+        <li><a href={url('/first-class/')}>Your first class</a></li>
+        <li><a href={url('/faq/')}>FAQ</a></li>
+        <li><a href={url('/contact/')}>Contact and find us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <div>© Embrace The Grind BJJ, Ipswich. Preview site.</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="https://www.instagram.com/etg_the_church/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/PMAIpswich" target="_blank" rel="noopener">Facebook</a>
+      <a href={`${TEAMUP}/account`} target="_blank" rel="noopener">Members login</a>
+    </div>
+  </div>
+</footer>
+<div class="mbar">
+  <a class="btn btn-gold" href="#book">Book free class</a>
+  <a class="btn btn-ghost" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-ghost" href={PHONE}>Call</a>
+</div>

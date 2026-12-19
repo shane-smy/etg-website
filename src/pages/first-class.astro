@@ -1,0 +1,38 @@
+---
+import Page from '../layouts/Page.astro';
+import { url, faqs, BOOK, WHATSAPP } from '../data/site';
+const pick = faqs.filter((f) => /fit or have|too old|hurt|just try|safe for kids/.test(f.q));
+---
+<Page title="Your First Class | Free Trial at Embrace The Grind, Ipswich"
+  description="What to expect at your free first class at Embrace The Grind in Ipswich: what to wear, when to arrive, what happens and how to book."
+  eyebrow="New here?" h1="Your first class at ETG"
+  intro="Your first class is free. Here is exactly what to wear, when to arrive and what will happen, so there are no surprises."
+  faqs={pick} faqHeading="First class questions" secondary={{ label: 'See the timetable', href: '/timetable/' }}>
+  <section class="wrap section">
+    <div class="prose">
+      <h2>Before you come</h2>
+      <ul>
+        <li><strong>Pick a class.</strong> Any class marked for all levels on the <a href={url('/timetable/')}>timetable</a> is suitable. Not sure which? <a href={WHATSAPP} target="_blank" rel="noopener">Message Jason on WhatsApp</a> and he will suggest one.</li>
+        <li><strong>Book your free session.</strong> <a href={BOOK} target="_blank" rel="noopener">Book through TeamUp</a> so the coach knows to expect you.</li>
+      </ul>
+      <h2>What to wear and bring</h2>
+      <ul>
+        <li>Comfortable sportswear: shorts or leggings and a t-shirt.</li>
+        <li>A water bottle.</li>
+        <li>Flip-flops or sliders for walking off the mats, if you have them.</li>
+        <li>Remove watches and jewellery, and make sure your nails are trimmed.</li>
+      </ul>
+      <p>You do not need a gi, gloves or any other kit for your first class.</p>
+      <h2>When you arrive</h2>
+      <p>Aim to arrive 10 minutes early. We are at 11 Bailey Close on the Hadleigh Road Industrial Estate, Ipswich, IP2 0UD. Say hello to the coach, tell them it is your first time and mention any injuries.</p>
+      <p>Shoes come off before you step on the mats.</p>
+      <h2>During the class</h2>
+      <p>You will warm up with the group, then the coach will show a technique and you will practise it with a partner matched to your size and experience. A coach looks after you from the warm-up to the end.</p>
+      <p>Live sparring is always optional for beginners. In grappling, you can tap your partner at any moment and they will stop straight away.</p>
+      <h2>Afterwards</h2>
+      <p>Ask the coach anything, and take your time deciding. There is no contract to sign on the day and no pressure. If you want to carry on, <a href={url('/prices/')}>memberships</a> are set up through TeamUp.</p>
+      <h2>Bringing a child?</h2>
+      <p>Kids classes run from age 3 to 15, and every coach is DBS checked. See <a href={url('/kids/')}>kids classes</a> for what a first session looks like for children.</p>
+    </div>
+  </section>
+</Page>

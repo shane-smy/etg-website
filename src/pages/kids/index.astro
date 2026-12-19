@@ -1,0 +1,61 @@
+---
+import Page from '../../layouts/Page.astro';
+import ClassCards from '../../components/ClassCards.astro';
+import CoachCards from '../../components/CoachCards.astro';
+import { doors, url, type Faq } from '../../data/site';
+const kfaqs: Faq[] = [
+  { q: 'What age can my child start?', a: 'Kids classes run from age 3 to 15. Message or call Jason on 07855 554284 and he will point you to the right class for your child\'s age.' },
+  { q: 'Is it safe for kids?', a: 'Yes. Every ETG coach is DBS checked. Kids train with others of a similar age and size, with coaches watching every pair. The focus is on control, respect and fun.' },
+  { q: 'My child is shy. Will they cope?', a: 'Shy children often get the most from martial arts. Coaches bring new starters in gently, and confidence builds class by class.' },
+  { q: 'What should my child wear?', a: 'A t-shirt and shorts or joggers for the first class. No shoes on the mats. Bring a water bottle.' },
+  { q: 'How much are kids classes?', a: 'Kids unlimited membership is £50 a month and covers Jiu-Jitsu, MMA and wrestling. Two siblings are £80, an adult and child £100, and a family of one adult and two children £140. The first class is free.' },
+  { q: 'Can my child try a class first?', a: 'Yes. The first class is free, with no commitment.' },
+];
+const changes = [
+  { t: 'Confidence that shows', d: 'Kids learn to stand tall, look people in the eye and speak up for themselves, at school and beyond.' },
+  { t: 'Focus and discipline', d: 'A belt syllabus gives them clear goals, and the focus they build on the mat follows them home.' },
+  { t: 'Friends and fitness', d: 'Active, screen-free time with a team that cheers each other on.' },
+];
+---
+<Page title="Kids Martial Arts Ipswich | Jiu-Jitsu, MMA and Wrestling Ages 3 to 15 | ETG"
+  description="Kids martial arts classes in Ipswich for ages 3 to 15: Jiu-Jitsu, MMA and wrestling with DBS-checked coaches. Builds confidence and discipline. First class free."
+  eyebrow="Kids classes · Ages 3 to 15" h1="Kids martial arts classes in Ipswich"
+  intro="Jiu-Jitsu, MMA and wrestling for children aged 3 to 15. Six classes a week, a structured syllabus, and every coach DBS checked."
+  image="kidsjj" imageAlt="Children training in a kids class at ETG Ipswich" faqs={kfaqs} faqHeading="Questions parents ask"
+  secondary={{ label: 'See kids class times', href: '/timetable/' }}>
+  <section class="wrap section">
+    <p class="eyebrow">Three classes, one membership</p>
+    <h2 class="disp h2">Kids classes</h2>
+    <ClassCards cards={doors[1].classes} />
+  </section>
+  <section class="wrap section">
+    <p class="eyebrow">Why parents choose ETG</p>
+    <h2 class="disp h2">Changes you'll notice</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      {changes.map((c, n) => (
+        <div class="card" style="padding:28px">
+          <div class="disp" style="font-size:36px;color:var(--gold)">0{n + 1}</div>
+          <h3 style="margin:10px 0 8px;font-size:20px">{c.t}</h3>
+          <p style="margin:0;color:var(--muted);font-size:16px">{c.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="prose">
+      <h2>Safe, vetted coaching</h2>
+      <p><strong style="color:var(--gold)">Every ETG coach is DBS checked.</strong> Children train with others of a similar age and size, coaches supervise every pair, and the mats are cleaned before every session.</p>
+      <p>Kids classes are led by head coach Jason Galyean, a 2nd degree Brazilian Jiu-Jitsu black belt, and kids wrestling coach Dennisa Macovei.</p>
+      <h2>What happens at a first class</h2>
+      <p>Arrive about 10 minutes early so your child can meet the coach and see the mats. They join in with the warm-up games, learn a technique with a partner of a similar size, and finish with a group activity. There is no pressure to do anything they are not ready for.</p>
+      <p>Book the free first class through TeamUp, or message Jason on WhatsApp if you would like to talk it through first. See <a href={url('/first-class/')}>your first class</a> for more.</p>
+      <h2>Train as a family</h2>
+      <p>Plenty of parents start training after watching their children. The adult and child membership is £100 a month, and the family membership covers one adult and two children for £140. <a href={url('/prices/')}>See all prices</a> or browse <a href={url('/adults/')}>adult classes</a>.</p>
+    </div>
+  </section>
+  <section class="wrap section">
+    <p class="eyebrow">Kids coaches</p>
+    <h2 class="disp h2">Who teaches the kids classes</h2>
+    <CoachCards names={['Jason', 'Dennisa']} />
+  </section>
+</Page>

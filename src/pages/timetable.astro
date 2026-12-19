@@ -1,0 +1,36 @@
+---
+import Page from '../layouts/Page.astro';
+import { week, dayNames, classLinks, url, SCHEDULE, WHATSAPP } from '../data/site';
+---
+<Page title="Class Timetable | BJJ, MMA and Kids Classes Ipswich | Embrace The Grind"
+  description="Weekly class timetable for Embrace The Grind, Ipswich: Brazilian Jiu-Jitsu, No-Gi, MMA, K1, boxing, kids and women's classes, Monday to Saturday."
+  eyebrow="This week at ETG" h1="Class timetable"
+  intro="22 classes a week, Monday to Saturday, from 5:30am to 9pm. Book any class through TeamUp. Your first one is free."
+  secondary={{ label: 'Book on TeamUp', href: '#live' }}>
+  <section class="wrap section">
+    {Object.entries(week).map(([d, rows]) => (
+      <div style="margin-bottom:44px">
+        <h2 class="disp" style="font-size:34px;margin:0 0 12px">{dayNames[d]}</h2>
+        <div class="card ttwrap">
+          <table class="tt">
+            <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Coach</th><th scope="col">For</th></tr></thead>
+            <tbody>
+              {rows.map(([time, name, coach, who]) => (
+                <tr><td>{time}</td><td><a href={url(classLinks[name])}>{name}</a></td><td>{coach}</td><td>{who}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ))}
+    <p style="color:var(--muted);font-size:15px;margin:0">Sunday: closed. Women-only Jiu-Jitsu runs most alternate weekends and is arranged by WhatsApp. <a href={url('/women/')}>Find out more</a> or <a href={WHATSAPP} target="_blank" rel="noopener">message Jason</a>.</p>
+  </section>
+  <section id="live" class="wrap section">
+    <div class="card" style="padding:clamp(28px,5vw,48px)">
+      <p class="eyebrow">Live spaces and booking</p>
+      <h2 class="disp h2" style="margin-bottom:14px">Book through TeamUp</h2>
+      <p style="margin:0 0 22px;color:var(--muted);font-size:17px;max-width:680px">Classes are booked through TeamUp, where you can see live availability and manage your membership.</p>
+      <a class="btn btn-gold" href={SCHEDULE} target="_blank" rel="noopener">Open the live schedule</a>
+    </div>
+  </section>
+</Page>

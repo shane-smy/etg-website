@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import { plans, url, BOOK, type Faq } from '../data/site';
+const pfaqs: Faq[] = [
+  { q: 'Is there a joining fee or contract to try a class?', a: 'No. Your first session is free, with no contract and no pressure.' },
+  { q: 'What does unlimited membership include?', a: 'Adult unlimited covers every adult class: Brazilian Jiu-Jitsu, No-Gi, MMA, K1, boxing and Fight Conditioning. Kids unlimited covers Kids Jiu-Jitsu, Kids MMA and Kids Wrestling.' },
+  { q: 'Can I pay per class?', a: 'Yes. A drop-in session is £10, booked through TeamUp.' },
+  { q: 'Are there family discounts?', a: 'Yes. Two siblings are £80 a month, an adult and child £100, and a family of one adult and two children £140.' },
+  { q: 'How do I pay?', a: 'Memberships are set up and paid through TeamUp, our booking system.' },
+];
+---
+<Page title="Prices and Memberships | BJJ and MMA Ipswich | Embrace The Grind"
+  description="Membership prices at Embrace The Grind, Ipswich: adults £75, kids £50, family £140, student £50, drop-in £10. Your first class is free."
+  eyebrow="Memberships" h1="Prices and memberships"
+  intro="Simple monthly memberships with every class included, family and student rates, and a free first session."
+  faqs={pfaqs} faqHeading="Pricing questions" secondary={{ label: 'See the timetable', href: '/timetable/' }}>
+  <section class="wrap section">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      {plans.map((p) => (
+        <div class="card" style={`padding:26px;display:flex;flex-direction:column;${p.hi ? 'background:#1F1A10;border:1.5px solid var(--gold)' : ''}`}>
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0;font-weight:700;font-size:17px">{p.name}</h2>{p.badge && <span class="tag">{p.badge}</span>}</div>
+          <div style="margin:14px 0 6px"><span class="disp" style="font-size:52px">{p.price}</span><span style="color:var(--muted);font-size:15px"> {p.per}</span></div>
+          <p style="margin:0 0 20px;color:var(--muted);font-size:15px;flex-grow:1">{p.note}</p>
+          <a class={`btn ${p.hi ? 'btn-gold' : 'btn-ghost'}`} href={BOOK} target="_blank" rel="noopener">{p.price === 'Free' ? 'Book free session' : 'Join on TeamUp'}</a>
+        </div>
+      ))}
+    </div>
+    <p style="margin:22px 0 0;font-size:15px;color:var(--muted)">Prices are per month unless shown. Memberships are managed through TeamUp. Questions? <a href={url('/contact/')}>Get in touch</a>.</p>
+  </section>
+</Page>

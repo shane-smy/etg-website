@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import { url, img } from '../data/site';
+---
+<Page title="About Embrace The Grind | BJJ and MMA Gym in Ipswich Since 2016"
+  description="Embrace The Grind was founded in Ipswich in 2016 by black belt Jason Galyean. Our story, our ethos, mat etiquette and the Band Of Brothers men's mental health group."
+  eyebrow="About ETG · Est. 2016" h1="About Embrace The Grind"
+  intro="A Brazilian Jiu-Jitsu and MMA gym in Ipswich, known to its members as The Church. Founded in 2016 and built on community, hard work and looking after each other."
+  image="hero" imageAlt="ETG adults and kids team photo on the mats in Ipswich" secondary={{ label: 'Meet the coaches', href: '/coaches/' }}>
+  <section class="wrap section">
+    <div class="prose">
+      <h2>Our story</h2>
+      <p>Embrace The Grind, or ETG for short, was founded in Ipswich in 2016 by Jason Galyean, a 2nd degree Brazilian Jiu-Jitsu black belt and former professional MMA fighter. The idea was simple: a gym where anyone, from any walk of life, can learn, get fit and belong.</p>
+      <p>Like many gyms, ETG was knocked back by the pandemic. With a lot of hard work from coaches and members, it came back stronger. Today it runs 22 classes a week for adults, children and women.</p>
+      <p>The coaching team has more than 60 years of martial arts experience between them. What they pass on comes from years of lessons, wins and losses on the mat. <a href={url('/coaches/')}>Meet the coaches</a>.</p>
+      <h2>Our ethos</h2>
+      <ul>
+        <li><strong>Welcoming.</strong> Training should be enjoyable and friendly. You should feel at home with the coaches and the people you train with.</li>
+        <li><strong>Community.</strong> We have each other's back, on and off the mat, and encourage everyone to become their best self.</li>
+        <li><strong>For everyone.</strong> Age, background and strength do not matter. We adapt to your pace.</li>
+        <li><strong>You first.</strong> Training is kept fun and as safe as possible.</li>
+      </ul>
+      <h2>Band Of Brothers</h2>
+      <p>Jason founded Band Of Brothers to tackle the stigma around men's mental health. Through Jiu-Jitsu, men find a place to train, talk and ask for help. It is the same idea behind everything at ETG.</p>
+      <h2>Mat etiquette</h2>
+      <p>The mats are cleaned before every session. To keep training safe and enjoyable for everyone, we ask all members to follow a few simple rules.</p>
+      <ul>
+        <li><strong>No shoes on the mats.</strong> This is the most important one.</li>
+        <li><strong>Keep clean.</strong> These are close-contact sports. Keep good personal hygiene, trim your nails, remove watches and jewellery, and train in clean kit.</li>
+        <li><strong>Respect.</strong> Respect your coaches and training partners. Look after your partner, listen to them, train at their level and help each other improve.</li>
+        <li><strong>Tap hands before you roll.</strong></li>
+      </ul>
+      <h2>Come and see for yourself</h2>
+      <p>Your first class is free. Read <a href={url('/first-class/')}>what to expect</a>, check the <a href={url('/timetable/')}>timetable</a>, or <a href={url('/contact/')}>find us</a> on the Hadleigh Road Industrial Estate.</p>
+    </div>
+  </section>
+</Page>

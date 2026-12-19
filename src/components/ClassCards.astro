@@ -1,0 +1,21 @@
+---
+import { url, img, type Card } from '../data/site';
+interface Props { cards: Card[] }
+const { cards } = Astro.props;
+---
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  {cards.map((c) => (
+    <article class="card" style="overflow:hidden;display:flex;flex-direction:column">
+      {c.img
+        ? <img src={img(c.img)} alt={`${c.name} class at ETG Ipswich`} loading="lazy" style="width:100%;height:190px;object-fit:cover" />
+        : <div class="ph" style="height:190px">Photo coming soon</div>}
+      <div style="padding:22px;display:flex;flex-direction:column;gap:10px;flex-grow:1">
+        <div><span class="tag">{c.tag}</span></div>
+        <h3 class="disp" style="margin:0;font-size:28px"><a href={url(c.href)} class="cardlink">{c.name}</a></h3>
+        <p style="margin:0;color:var(--muted);font-size:15px;line-height:1.55;flex-grow:1">{c.blurb}</p>
+        <p style="margin:0;font-size:14px;color:var(--soft)"><strong style="color:var(--text)">When:</strong> {c.when}</p>
+        <a href={url(c.href)} style="font-weight:700;font-size:15px" aria-label={`More about ${c.name}`}>Class details →</a>
+      </div>
+    </article>
+  ))}
+</div>

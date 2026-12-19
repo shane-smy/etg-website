@@ -1,0 +1,29 @@
+---
+import { PHONE, PHONE_TEXT } from '../data/site';
+---
+<section id="enquire" class="wrap section">
+  <div class="card" style="padding:clamp(28px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px">
+    <div>
+      <p class="eyebrow">Not ready to book?</p>
+      <h2 class="disp h2" style="margin-bottom:14px">Ask us anything</h2>
+      <p style="margin:0;color:var(--muted);font-size:17px">Tell us who is training and we'll get back to you, usually the same day. Or call Jason on <a href={PHONE}>{PHONE_TEXT}</a>.</p>
+    </div>
+    <form id="enq" class="grid" style="gap:14px">
+      <label class="fl">Who is training?
+        <select name="who" required><option value="">Choose one</option><option>Me (adult)</option><option>My child</option><option>Women-only fitness</option><option>Women-only Jiu-Jitsu</option><option>Family</option></select>
+      </label>
+      <label class="fl">Your name<input name="name" required autocomplete="name" /></label>
+      <label class="fl">Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+      <label class="fl">Anything we should know? (optional)<textarea name="msg" rows="3"></textarea></label>
+      <button class="btn btn-gold" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+<script>
+  document.getElementById('enq')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target as HTMLFormElement);
+    const body = `Who is training: ${f.get('who')}\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\n\n${f.get('msg') || ''}`;
+    location.href = `mailto:embracethegrindbjj@gmail.com?subject=${encodeURIComponent('Website enquiry: ' + f.get('who'))}&body=${encodeURIComponent(body)}`;
+  });
+</script>
