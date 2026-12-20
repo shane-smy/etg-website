@@ -15,7 +15,7 @@ const pfaqs: Faq[] = [
   intro="Simple monthly memberships with every class included, family and student rates, and a free first session."
   faqs={pfaqs} faqHeading="Pricing questions" secondary={{ label: 'See the timetable', href: '/timetable/' }}>
   <section class="wrap section">
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
       {plans.map((p) => (
         <div class="card" style={`padding:26px;display:flex;flex-direction:column;${p.hi ? 'background:#1F1A10;border:1.5px solid var(--gold)' : ''}`}>
           <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0;font-weight:700;font-size:17px">{p.name}</h2>{p.badge && <span class="tag">{p.badge}</span>}</div>
