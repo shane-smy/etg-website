@@ -1,31 +1,51 @@
 ---
-import { TIKTOK, TIKTOK_HANDLE } from '../data/site';
+import { TIKTOK, TIKTOK_HANDLE, base } from '../data/site';
+import videos from '../data/tiktok.json';
+// The video list and covers are refreshed by scripts/fetch-tiktok.mjs before each build.
 ---
 <section id="videos" class="wrap section">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px">
     <div>
       <p class="eyebrow">On TikTok</p>
       <h2 class="disp h2" style="margin-bottom:10px">Watch us train</h2>
-      <p style="margin:0;color:var(--muted);font-size:17px;max-width:620px">Techniques, class clips and competition days, straight from the mats. Our latest videos, updated as we post.</p>
+      <p style="margin:0;color:var(--muted);font-size:17px;max-width:620px">Class clips, fight weeks and news, straight from the mats. Tap a video to watch.</p>
     </div>
     <a class="btn btn-ghost" href={TIKTOK} target="_blank" rel="noopener">Follow @{TIKTOK_HANDLE}</a>
   </div>
-  <div class="card tiktok-box" id="tiktok-box">
-    <blockquote class="tiktok-embed" cite={TIKTOK} data-unique-id={TIKTOK_HANDLE} data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0 auto">
-      <section><a target="_blank" rel="noopener" href={TIKTOK}>See our videos on TikTok: @{TIKTOK_HANDLE}</a></section>
-    </blockquote>
-  </div>
+  <ul class="tt-grid">
+    {videos.map((v, i) => (
+      <li>
+        <a class="tt-card" href={`${TIKTOK}/video/${v.id}`} target="_blank" rel="noopener" data-tt={v.id} aria-label={`Play ETG TikTok video ${i + 1}`}>
+          <img src={`${base}/images/tiktok/${v.cover}`} alt="" loading="lazy" width="540" height="960" />
+          <span class="tt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
+<dialog class="tt-dialog" id="tt-dialog" aria-label="TikTok video">
+  <button type="button" class="tt-close" aria-label="Close video">×</button>
+  <div class="tt-frame"></div>
+</dialog>
 <script is:inline>
-  // Load TikTok's player only when the section is about to scroll into view, so it never slows the first screen.
+  // Play videos in a pop-up using TikTok's player. Without JavaScript the cards simply open TikTok.
   (function () {
-    var box = document.getElementById('tiktok-box');
-    if (!box) return;
-    var load = function () {
-      var s = document.createElement('script'); s.src = 'https://www.tiktok.com/embed.js'; s.async = true; document.body.appendChild(s);
-    };
-    if (!('IntersectionObserver' in window)) return load();
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' });
-    io.observe(box);
+    var dlg = document.getElementById('tt-dialog');
+    if (!dlg || !dlg.showModal) return;
+    var frame = dlg.querySelector('.tt-frame');
+    var close = function () { frame.innerHTML = ''; if (dlg.open) dlg.close(); };
+    document.querySelectorAll('[data-tt]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var f = document.createElement('iframe');
+        f.src = 'https://www.tiktok.com/player/v1/' + a.dataset.tt + '?autoplay=1&rel=0&description=0&music_info=0';
+        f.title = 'TikTok video'; f.allow = 'autoplay; fullscreen; encrypted-media'; f.setAttribute('allowfullscreen', '');
+        frame.innerHTML = ''; frame.appendChild(f); dlg.showModal();
+      });
+    });
+    dlg.querySelector('.tt-close').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', function () { frame.innerHTML = ''; });
   })();
 </script>
