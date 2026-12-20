@@ -9,7 +9,7 @@ import { coaches, img } from '../data/site';
   secondary={{ label: 'See the timetable', href: '/timetable/' }}>
   <section class="wrap section">
     <p style="margin:0 0 28px;font-size:17px;color:var(--soft)"><strong style="color:var(--gold)">✓ Every ETG coach is DBS checked.</strong> Your child is in safe, vetted hands in every class.</p>
-    <div class="grid" style="gap:24px">
+    <div class="grid swipe-row swipe-top" style="gap:24px">
       {coaches.map((c) => (
         <article class="card" style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;align-items:start">
           {c.img

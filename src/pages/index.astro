@@ -84,7 +84,7 @@ const changes = {
     <button class="pill" role="tab" id="chg-adults" aria-controls="chgp-adults" aria-selected="false" data-chg="adults">For you</button>
   </div>
   {Object.entries(changes).map(([k, items], i) => (
-    <div role="tabpanel" id={`chgp-${k}`} aria-labelledby={`chg-${k}`} hidden={i !== 0} class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+    <div role="tabpanel" id={`chgp-${k}`} aria-labelledby={`chg-${k}`} hidden={i !== 0} class="grid swipe-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
       {items.map((c, n) => (
         <div class="card" style="padding:28px">
           <div class="disp" style="font-size:36px;color:var(--gold)">0{n + 1}</div>

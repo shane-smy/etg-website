@@ -4,7 +4,7 @@ interface Props { names?: string[] }
 const { names } = Astro.props;
 const list = names ? coaches.filter((c) => names.some((n) => c.name.startsWith(n))) : coaches.slice(0, 6);
 ---
-<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
+<div class="grid swipe-row swipe-sm" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
   {list.map((c) => (
     <div class="card" style="padding:16px;border-radius:14px">
       {c.img

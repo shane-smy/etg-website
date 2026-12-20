@@ -2,7 +2,7 @@
 import { url, img } from '../data/site';
 import { fmtDate, type Post } from '../data/posts';
 interface Props { items: Post[]; level?: 'h2' | 'h3'; swipe?: boolean }
-const { items, level = 'h2', swipe = false } = Astro.props;
+const { items, level = 'h2', swipe = true } = Astro.props;
 const H = level;
 ---
 <div class:list={['grid', swipe && 'swipe-row']} style="grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px">
