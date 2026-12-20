@@ -22,12 +22,12 @@ export type Faq = { q: string; a: string };
 
 // [time, class, coach, who]
 export const week: Record<string, [string, string, string, string][]> = {
-  Mon: [['5:30am','Brazilian Jiu-Jitsu (Gi)','ETG coach','Adults'],['5:00pm','Kids Jiu-Jitsu','Jason Galyean','Kids 3 to 15'],['5:40pm','Ladies Only Fitness','Karen, Bakers Body','Women'],['6:30pm','K1','Jason Galyean','Adults'],['7:30pm','No-Gi Grappling','Jason Galyean and Sam Clark','Adults']],
+  Mon: [['5:30am','Brazilian Jiu-Jitsu (Gi)','ETG coach','Adults'],['5:00pm','Kids Brazilian Jiu-Jitsu','Jason Galyean','Kids 3 to 15'],['5:40pm','Ladies Only Fitness','Karen, Bakers Body','Women'],['6:30pm','K1','Jason Galyean','Adults'],['7:30pm','No-Gi Grappling','Jason Galyean and Sam Clark','Adults']],
   Tue: [['5:30pm','Kids MMA','Jason Galyean','Kids'],['6:30pm','Boxing','Henry Bacon','Adults'],['7:30pm','Brazilian Jiu-Jitsu (Gi)','Jason Galyean','Adults']],
   Wed: [['5:30am','No-Gi Grappling','Dorin Amitroaie','Adults'],['5:00pm','Kids Wrestling','Dennisa Macovei','Kids'],['5:45pm','Fight Conditioning','Jason Galyean','All'],['6:30pm','K1','Jason Galyean','Adults'],['7:30pm','No-Gi Grappling','Jason Galyean','Adults']],
   Thu: [['5:30pm','Kids MMA','Jason Galyean','Kids'],['6:30pm','MMA Sparring','Jason Galyean','Adults'],['7:30pm','Brazilian Jiu-Jitsu (Gi)','Jason Galyean','Adults']],
   Fri: [['5:30am','No-Gi Grappling','Sam Clark','Adults'],['5:00pm','Kids Wrestling','Dennisa Macovei','Kids'],['7:30pm','No-Gi Grappling','Dorin Amitroaie','Adults']],
-  Sat: [['9:00am','MMA Sparring','Jason Galyean','Adults'],['10:00am','Brazilian Jiu-Jitsu (Gi)','Jason Galyean','Adults'],['11:00am','Kids Jiu-Jitsu','ETG coach','Kids 3 to 15']],
+  Sat: [['9:00am','MMA Sparring','Jason Galyean','Adults'],['10:00am','Brazilian Jiu-Jitsu (Gi)','Jason Galyean','Adults'],['11:00am','Kids Brazilian Jiu-Jitsu','ETG coach','Kids 3 to 15']],
 };
 export const dayNames: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
 
@@ -43,7 +43,7 @@ export const classLinks: Record<string, string> = {
   'K1': '/kickboxing-ipswich/',
   'Boxing': '/boxing-ipswich/',
   'Fight Conditioning': '/fitness-ipswich/',
-  'Kids Jiu-Jitsu': '/kids/jiu-jitsu/',
+  'Kids Brazilian Jiu-Jitsu': '/kids/jiu-jitsu/',
   'Kids MMA': '/kids/mma/',
   'Kids Wrestling': '/kids/wrestling/',
   'Ladies Only Fitness': '/women/',
@@ -51,10 +51,10 @@ export const classLinks: Record<string, string> = {
 
 export const coaches = [
   { img: 'jason', pos: '30% center', name: 'Jason Galyean', role: 'Owner, head coach, 2nd degree BJJ black belt',
-    teaches: 'Brazilian Jiu-Jitsu, No-Gi, MMA, K1, Fight Conditioning, Kids Jiu-Jitsu and Kids MMA',
+    teaches: 'Brazilian Jiu-Jitsu, No-Gi, MMA, K1, Fight Conditioning, Kids Brazilian Jiu-Jitsu and Kids MMA',
     bio: ['Jason founded Embrace The Grind in 2016. He is a 2nd degree Brazilian Jiu-Jitsu black belt under Lee Catling, with more than 20 years in martial arts.',
       'He is a former professional MMA fighter and two-time British champion. He went 12-7 as a pro between 2011 and 2015, with 7 of those wins by submission, fighting on Cage Warriors, UCMMA, BCMMA and Shock n Awe.',
-      'Today his focus is coaching. He also founded Band Of Brothers, a men\'s mental health group that uses Jiu-Jitsu to help men open up and ask for help.'] },
+      'Today his focus is coaching. He also founded Band Of Brothers, a men\'s mental health group that uses Brazilian Jiu-Jitsu to help men open up and ask for help.'] },
   { img: 'steve', pos: 'center 15%', name: 'Steve Wright', role: 'BJJ black belt',
     teaches: 'Brazilian Jiu-Jitsu',
     bio: ['Steve started training in 2006 and was awarded his black belt in 2018 under Lee Catling, after more than a decade on the mats. He is a skilled and experienced instructor.'] },
@@ -76,8 +76,8 @@ export const coaches = [
 ];
 
 export const plans = [
-  { name: 'Adult unlimited', badge: 'Most popular', price: '£75', per: '/month', note: 'Every adult class: Jiu-Jitsu, grappling, MMA, striking, boxing and conditioning.', hi: true, home: true },
-  { name: 'Kids unlimited', price: '£50', per: '/month', note: 'Every kids class: Jiu-Jitsu, MMA and wrestling.', home: true },
+  { name: 'Adult unlimited', badge: 'Most popular', price: '£75', per: '/month', note: 'Every adult class: Brazilian Jiu-Jitsu, grappling, MMA, striking, boxing and conditioning.', hi: true, home: true },
+  { name: 'Kids unlimited', price: '£50', per: '/month', note: 'Every kids class: Brazilian Jiu-Jitsu, MMA and wrestling.', home: true },
   { name: 'Family', price: '£140', per: '/month', note: 'One adult and two children. Train together, grow together.', home: true },
   { name: 'Adult and child', price: '£100', per: '/month', note: 'One adult and one child training on the same membership.' },
   { name: 'Two siblings', price: '£80', per: '/month', note: 'Two children from the same family, every kids class.' },
@@ -103,7 +103,7 @@ export const faqs: Faq[] = [
   { q: 'Is it safe for kids?', a: 'Yes. Every ETG coach is DBS checked. Kids train with others of a similar age and size, with coaches watching every pair. The focus is on control, respect and fun.' },
   { q: 'Can I just try one class before committing?', a: 'Yes. Your first session is free, with no contract and no pressure. Come along, meet the team and decide afterwards.' },
   { q: 'I\'m visiting Ipswich. Can I drop in?', a: 'Travelling grapplers are welcome. A drop-in session is £10, booked through TeamUp.' },
-  { q: 'Is there a women-only option?', a: 'Yes. Ladies Only Fitness runs every Monday at 5:40pm. Women-only Jiu-Jitsu sessions run most alternate weekends and are arranged through a WhatsApp group, so message Jason on 07855 554284 to join. Women are also welcome in every adult class.' },
+  { q: 'Is there a women-only option?', a: 'Yes. Ladies Only Fitness runs every Monday at 5:40pm. Women-only Brazilian Jiu-Jitsu sessions run most alternate weekends and are arranged through a WhatsApp group, so message Jason on 07855 554284 to join. Women are also welcome in every adult class.' },
 ];
 
 // Extra questions shown on the full FAQ page
@@ -121,7 +121,7 @@ export const moreFaqs: Faq[] = [
 export type Card = { img: string; name: string; tag: string; blurb: string; when: string; href: string };
 export const doors: { id: string; label: string; href: string; classes: Card[] }[] = [
   { id: 'adults', label: 'Adults', href: '/adults/', classes: [
-    { img: 'bjj', name: 'Brazilian Jiu-Jitsu', tag: 'All levels', blurb: 'Traditional Gi Jiu-Jitsu. Learn to control, escape and submit using leverage, not size.', when: 'Mon 5:30am, Tue and Thu 7:30pm, Sat 10am', href: '/bjj-ipswich/' },
+    { img: 'bjj', name: 'Brazilian Jiu-Jitsu', tag: 'All levels', blurb: 'Traditional Gi Brazilian Jiu-Jitsu. Learn to control, escape and submit using leverage, not size.', when: 'Mon 5:30am, Tue and Thu 7:30pm, Sat 10am', href: '/bjj-ipswich/' },
     { img: 'nogi', name: 'No-Gi Grappling', tag: 'All levels', blurb: 'Fast-paced grappling in shorts and a rash guard. Great for MMA and fitness.', when: 'Mon, Wed 7:30pm, Wed and Fri 5:30am, Fri 7:30pm', href: '/no-gi-grappling-ipswich/' },
     { img: 'mma', name: 'MMA and sparring', tag: 'Some experience', blurb: 'Striking, clinch and ground work together, coached by a former pro fighter.', when: 'Thu 6:30pm, Sat 9am', href: '/mma-ipswich/' },
     { img: 'k1', name: 'K1 Kickboxing', tag: 'All levels', blurb: 'Kickboxing skills, pad work and conditioning.', when: 'Mon and Wed 6:30pm', href: '/kickboxing-ipswich/' },
@@ -129,13 +129,13 @@ export const doors: { id: string; label: string; href: string; classes: Card[] }
     { img: 'cond', name: 'Fight Conditioning', tag: 'All levels', blurb: 'A 35-minute high intensity session to build fitness and strength.', when: 'Wed 5:45pm', href: '/fitness-ipswich/' },
   ]},
   { id: 'kids', label: 'Kids', href: '/kids/', classes: [
-    { img: 'kidsjj', name: 'Kids Jiu-Jitsu', tag: 'Ages 3 to 15', blurb: 'A structured belt syllabus that builds confidence, discipline and real self-defence, taught by DBS-checked coaches.', when: 'Mon 5pm, Sat 11am', href: '/kids/jiu-jitsu/' },
+    { img: 'kidsjj', name: 'Kids Brazilian Jiu-Jitsu', tag: 'Ages 3 to 15', blurb: 'A structured belt syllabus that builds confidence, discipline and real self-defence, taught by DBS-checked coaches.', when: 'Mon 5pm, Sat 11am', href: '/kids/jiu-jitsu/' },
     { img: 'kidsmma', name: 'Kids MMA', tag: 'Kids', blurb: 'Fun, safe striking and grappling games that grow coordination and focus.', when: 'Tue and Thu 5:30pm', href: '/kids/mma/' },
     { img: 'kidswr', name: 'Kids Wrestling', tag: 'Kids', blurb: 'Takedowns, balance and strength, coached by Dennisa.', when: 'Wed and Fri 5pm', href: '/kids/wrestling/' },
   ]},
   { id: 'women', label: 'Women', href: '/women/', classes: [
     { img: '', name: 'Ladies Only Fitness', tag: 'Women, 16+', blurb: 'A friendly women-only fitness class with Karen from Bakers Body. All abilities welcome.', when: 'Mon 5:40pm', href: '/women/' },
-    { img: 'women', name: 'Women-Only Jiu-Jitsu', tag: 'Women, all levels', blurb: 'Women-only Jiu-Jitsu sessions, arranged through our WhatsApp group. Message Jason on 07855 554284 to be added. Women are welcome in every adult class too.', when: 'Most alternate weekends', href: '/women/' },
+    { img: 'women', name: 'Women-Only Brazilian Jiu-Jitsu', tag: 'Women, all levels', blurb: 'Women-only Brazilian Jiu-Jitsu sessions, arranged through our WhatsApp group. Message Jason on 07855 554284 to be added. Women are welcome in every adult class too.', when: 'Most alternate weekends', href: '/women/' },
     { img: 'cond', name: 'Fight Conditioning', tag: 'All levels', blurb: 'A 35-minute high intensity session to build fitness and strength.', when: 'Wed 5:45pm', href: '/fitness-ipswich/' },
   ]},
 ];

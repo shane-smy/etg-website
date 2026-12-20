@@ -3,8 +3,8 @@ import Page from '../layouts/Page.astro';
 import ClassCards from '../components/ClassCards.astro';
 import { doors, url, timesFor, WHATSAPP, type Faq } from '../data/site';
 const wfaqs: Faq[] = [
-  { q: 'Is there a women-only class?', a: 'Yes. Ladies Only Fitness runs every Monday at 5:40pm with Karen from Bakers Body. Women-only Jiu-Jitsu sessions run most alternate weekends and are arranged through a WhatsApp group.' },
-  { q: 'How do I join the women-only Jiu-Jitsu sessions?', a: 'Message Jason on WhatsApp on 07855 554284 and ask to be added to the women\'s group. Session dates are shared there.' },
+  { q: 'Is there a women-only class?', a: 'Yes. Ladies Only Fitness runs every Monday at 5:40pm with Karen from Bakers Body. Women-only Brazilian Jiu-Jitsu sessions run most alternate weekends and are arranged through a WhatsApp group.' },
+  { q: 'How do I join the women-only Brazilian Jiu-Jitsu sessions?', a: 'Message Jason on WhatsApp on 07855 554284 and ask to be added to the women\'s group. Session dates are shared there.' },
   { q: 'Do women train in the mixed classes?', a: 'Yes. Women train in every adult class at ETG, and partners are matched by size and experience.' },
   { q: 'I have never done any martial art. Is that OK?', a: 'Yes. Most members started with no experience. Your first class is free, so you can see how it feels before deciding.' },
   { q: 'How much is Ladies Only Fitness?', a: 'Ladies Only Fitness membership is £30 a month. Adult unlimited membership, which covers every adult class, is £75.' },
@@ -12,10 +12,10 @@ const wfaqs: Faq[] = [
 const fit = timesFor(['Ladies Only Fitness']);
 ---
 <Page title="Women's Martial Arts and Fitness Ipswich | Ladies Only Classes | ETG"
-  description="Women's classes in Ipswich: Ladies Only Fitness every Monday, women-only Jiu-Jitsu sessions, and women welcome in every BJJ, kickboxing and boxing class. First class free."
+  description="Women's classes in Ipswich: Ladies Only Fitness every Monday, women-only Brazilian Jiu-Jitsu sessions, and women welcome in every BJJ, kickboxing and boxing class. First class free."
   eyebrow="Women at ETG · Ipswich" h1="Women's martial arts and fitness in Ipswich"
-  intro="Ladies Only Fitness every Monday, women-only Jiu-Jitsu sessions most alternate weekends, and a warm welcome in every adult class."
-  image="women" imageAlt="Women training Jiu-Jitsu at ETG Ipswich" faqs={wfaqs} secondary={{ label: 'WhatsApp Jason', href: '#women-bjj' }}>
+  intro="Ladies Only Fitness every Monday, women-only Brazilian Jiu-Jitsu sessions most alternate weekends, and a warm welcome in every adult class."
+  image="women" imageAlt="Women training Brazilian Jiu-Jitsu at ETG Ipswich" faqs={wfaqs} secondary={{ label: 'WhatsApp Jason', href: '#women-bjj' }}>
   <section class="wrap section">
     <p class="eyebrow">Your options</p>
     <h2 class="disp h2">Women's classes</h2>
@@ -26,13 +26,13 @@ const fit = timesFor(['Ladies Only Fitness']);
       <h2 id="ladies-fitness">Ladies Only Fitness</h2>
       <p>A friendly, women-only fitness class led by Karen from Bakers Body. It runs every {fit[0].day} at {fit[0].time} and is open to all abilities, aged 16 and over. No martial arts experience is needed.</p>
       <p>Ladies Only Fitness membership is £30 a month, and your first session is free.</p>
-      <h2 id="women-bjj">Women-only Jiu-Jitsu</h2>
+      <h2 id="women-bjj">Women-only Brazilian Jiu-Jitsu</h2>
       <p>We run women-only Brazilian Jiu-Jitsu sessions most alternate weekends. Dates are arranged through our women's WhatsApp group, so they do not appear on the timetable.</p>
       <p>To join, <a href={WHATSAPP} target="_blank" rel="noopener">message Jason on WhatsApp</a> on 07855 554284 and ask to be added to the group. All levels are welcome, including complete beginners.</p>
       <h2>Women in every class</h2>
       <p>Women train in all of our adult classes: <a href={url('/bjj-ipswich/')}>Brazilian Jiu-Jitsu</a>, <a href={url('/no-gi-grappling-ipswich/')}>No-Gi Grappling</a>, <a href={url('/kickboxing-ipswich/')}>K1 kickboxing</a>, <a href={url('/boxing-ipswich/')}>boxing</a>, <a href={url('/mma-ipswich/')}>MMA</a> and <a href={url('/fitness-ipswich/')}>Fight Conditioning</a>. Partners are matched by size and experience, and you set the pace.</p>
       <h2>Self-defence that works</h2>
-      <p>Jiu-Jitsu was built for a smaller person to control a bigger one, using leverage and technique instead of strength. Because you practise against a resisting partner, the skills hold up under pressure. You will get fitter and stronger along the way.</p>
+      <p>Brazilian Jiu-Jitsu was built for a smaller person to control a bigger one, using leverage and technique instead of strength. Because you practise against a resisting partner, the skills hold up under pressure. You will get fitter and stronger along the way.</p>
     </div>
   </section>
 </Page>

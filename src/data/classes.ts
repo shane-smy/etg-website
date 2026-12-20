@@ -35,13 +35,13 @@ export const classes: ClassPage[] = [
         'Brazilian Jiu-Jitsu (BJJ) is a ground-based martial art. You learn to take someone down, control them and finish with a joint lock or choke, using leverage, angles and timing instead of size or strength. There are no punches or kicks.',
         'People call it human chess. Every round is a problem to solve under pressure, which is why it builds calm, quick thinking as much as fitness.' ] },
       { h: 'Training in the Gi', p: [
-        'These classes are trained in the gi, the traditional jacket, trousers and belt. The gi gives you grips for throws, sweeps and submissions, and rewards patient, technical Jiu-Jitsu. Your coloured belt shows your grade, from white through blue, purple and brown to black, with stripes marking progress along the way.',
+        'These classes are trained in the gi, the traditional jacket, trousers and belt. The gi gives you grips for throws, sweeps and submissions, and rewards patient, technical Brazilian Jiu-Jitsu. Your coloured belt shows your grade, from white through blue, purple and brown to black, with stripes marking progress along the way.',
         'Prefer training without the gi? See our No-Gi Grappling classes. Many members do both.' ] },
       { h: 'Who is it for?', p: [
         'Everyone. Our members range from people who had never trained before to competitors preparing for Gi and No-Gi tournaments. Men and women train together, and techniques are adapted to your pace and fitness.',
         'You will get stronger and fitter, improve your balance and body awareness, and learn self-defence that works in the real world. You will also make friends: that is the part most members mention first.' ] },
     ],
-    expect: ['A warm-up that teaches Jiu-Jitsu movement', 'A technique shown and broken down step by step', 'Drilling with a partner matched to your size and level', 'Optional live rolling once you are ready', 'A coach on hand for every question'],
+    expect: ['A warm-up that teaches Brazilian Jiu-Jitsu movement', 'A technique shown and broken down step by step', 'Drilling with a partner matched to your size and level', 'Optional live rolling once you are ready', 'A coach on hand for every question'],
     faqs: [
       { q: 'Do I need a gi for my first BJJ class?', a: 'No. Come in sportswear for your free first class. Speak to a coach before buying a gi so you get the right size and cut.' },
       { q: 'Will I have to spar on day one?', a: 'No. Beginners learn the basics first. Live rolling is optional, and you can tap to stop at any time.' },
@@ -59,7 +59,7 @@ export const classes: ClassPage[] = [
     match: ['No-Gi Grappling'], level: 'All levels, beginners welcome', wear: 'Shorts without pockets or zips, and a rash guard or fitted t-shirt.',
     body: [
       { h: 'What is No-Gi?', p: [
-        'No-Gi is Jiu-Jitsu and wrestling without the traditional uniform. With no jacket to hold, you control your partner with body position, underhooks and head control. It is quicker and more scramble-heavy than Gi training.',
+        'No-Gi is Brazilian Jiu-Jitsu and wrestling without the traditional uniform. With no jacket to hold, you control your partner with body position, underhooks and head control. It is quicker and more scramble-heavy than Gi training.',
         'It is also the grappling used in MMA, so it is the natural choice if you want to compete in the cage or simply enjoy a faster pace.' ] },
       { h: 'Five classes a week', p: [
         'No-Gi is the most frequent class on our timetable. There are evening sessions on Monday, Wednesday and Friday, and 5:30am sessions on Wednesday and Friday for people who train before work.',
@@ -91,11 +91,11 @@ export const classes: ClassPage[] = [
         'Classes are led by ETG owner Jason Galyean, a 2nd degree Brazilian Jiu-Jitsu black belt and two-time British champion. He fought professionally from 2011 to 2015, finishing 12-7 with 7 wins by submission, on shows including Cage Warriors, UCMMA, BCMMA and Shock n Awe.',
         'You learn from someone who has done it under the lights, and who now puts that experience into coaching.' ] },
       { h: 'Is it right for me?', p: [
-        'MMA sparring is open to anyone comfortable with the basics. If you are new, start with our K1, boxing, No-Gi or Jiu-Jitsu classes and add MMA when you are ready. Most members pair MMA with at least one grappling class a week.' ] },
+        'MMA sparring is open to anyone comfortable with the basics. If you are new, start with our K1, boxing, No-Gi or Brazilian Jiu-Jitsu classes and add MMA when you are ready. Most members pair MMA with at least one grappling class a week.' ] },
     ],
     expect: ['Technical sparring with control, not ego', 'Striking to takedown and takedown defence', 'Cage and wall work, ground and pound positions', 'Partners matched by size and experience'],
     faqs: [
-      { q: 'Can a complete beginner join MMA sparring?', a: 'We recommend learning the basics first in K1, boxing, No-Gi or Jiu-Jitsu. Your first class at ETG is free, so start there and a coach will tell you when to add MMA.' },
+      { q: 'Can a complete beginner join MMA sparring?', a: 'We recommend learning the basics first in K1, boxing, No-Gi or Brazilian Jiu-Jitsu. Your first class at ETG is free, so start there and a coach will tell you when to add MMA.' },
       { q: 'Do I have to fight or compete?', a: 'No. Most members train for fitness, skill and enjoyment. Competition is there if you want it.' },
       { q: 'What kit do I need for MMA?', a: 'MMA gloves, shin guards and a gum shield for sparring. Ask a coach before buying.' },
     ],
@@ -112,7 +112,7 @@ export const classes: ClassPage[] = [
     body: [
       { h: 'What is K1?', p: [
         'K1 is a kickboxing rule set that allows punches, kicks and knees. It is direct, athletic and one of the best ways to get fit while learning a real skill.',
-        'It is also the striking base for MMA, so it fits neatly alongside our boxing, wrestling and Jiu-Jitsu classes.' ] },
+        'It is also the striking base for MMA, so it fits neatly alongside our boxing, wrestling and Brazilian Jiu-Jitsu classes.' ] },
       { h: 'How the class runs', p: [
         'Sessions are built around technique and pad work with a partner, so you are learning and working hard from the first round. Contact is controlled, and beginners are never thrown into hard sparring.',
         'K1 is coached by Jason Galyean on Monday and Wednesday evenings.' ] },
@@ -175,16 +175,16 @@ export const classes: ClassPage[] = [
     related: ['kickboxing-ipswich', 'boxing-ipswich', 'no-gi-grappling-ipswich'],
   },
   {
-    slug: 'kids/jiu-jitsu', group: 'kids', name: 'Kids Jiu-Jitsu',
-    title: 'Kids BJJ Ipswich | Children\'s Jiu-Jitsu Classes Ages 3 to 15 | ETG',
+    slug: 'kids/jiu-jitsu', group: 'kids', name: 'Kids Brazilian Jiu-Jitsu',
+    title: 'Kids BJJ Ipswich | Children\'s Brazilian Jiu-Jitsu Classes | ETG',
     description: 'Kids Brazilian Jiu-Jitsu classes in Ipswich for ages 3 to 15, with a structured belt syllabus and DBS-checked coaches. First class free at Embrace The Grind.',
-    eyebrow: 'Kids classes · Ages 3 to 15', h1: 'Kids Jiu-Jitsu in Ipswich',
+    eyebrow: 'Kids classes · Ages 3 to 15', h1: 'Kids Brazilian Jiu-Jitsu in Ipswich',
     intro: 'Brazilian Jiu-Jitsu for children aged 3 to 15. A structured belt syllabus that builds confidence, discipline and real self-defence, taught by DBS-checked coaches.',
-    img: 'kidsjj', imgAlt: 'Kids Jiu-Jitsu class at ETG Ipswich',
-    match: ['Kids Jiu-Jitsu'], level: 'Ages 3 to 15, no experience needed', wear: 'T-shirt and shorts or joggers for the first class.',
+    img: 'kidsjj', imgAlt: 'Kids Brazilian Jiu-Jitsu class at ETG Ipswich',
+    match: ['Kids Brazilian Jiu-Jitsu'], level: 'Ages 3 to 15, no experience needed', wear: 'T-shirt and shorts or joggers for the first class.',
     body: [
-      { h: 'Why Jiu-Jitsu for kids?', p: [
-        'Jiu-Jitsu teaches children to stay calm, control a situation and look after themselves without throwing a punch. There is no striking, so it is one of the safest martial arts a child can learn.',
+      { h: 'Why Brazilian Jiu-Jitsu for kids?', p: [
+        'Brazilian Jiu-Jitsu teaches children to stay calm, control a situation and look after themselves without throwing a punch. There is no striking, so it is one of the safest martial arts a child can learn.',
         'Parents tell us the biggest change is confidence. Children stand taller, speak up and carry the focus they build on the mat into school and home.' ] },
       { h: 'A structured belt syllabus', p: [
         'Our kids classes follow a structured syllabus, so every child knows what they are working towards. Belts and stripes give them clear goals and a real sense of achievement when they earn the next one.',
@@ -194,8 +194,8 @@ export const classes: ClassPage[] = [
     ],
     expect: ['Fun warm-up games that teach movement', 'One or two techniques, taught step by step', 'Partner drills with children of a similar size', 'Respect, listening and teamwork built into every class'],
     faqs: [
-      { q: 'What age can my child start Jiu-Jitsu?', a: 'Kids Jiu-Jitsu runs from age 3 to 15.' },
-      { q: 'Is Jiu-Jitsu safe for children?', a: 'Yes. There is no striking, children are paired by age and size, and every coach is DBS checked.' },
+      { q: 'What age can my child start Brazilian Jiu-Jitsu?', a: 'Kids Brazilian Jiu-Jitsu runs from age 3 to 15.' },
+      { q: 'Is Brazilian Jiu-Jitsu safe for children?', a: 'Yes. There is no striking, children are paired by age and size, and every coach is DBS checked.' },
       { q: 'What does it cost?', a: 'Kids unlimited membership is £50 a month and covers every kids class. Two siblings are £80. The first class is free.' },
     ],
     related: ['kids/mma', 'kids/wrestling', 'bjj-ipswich'],
@@ -214,8 +214,8 @@ export const classes: ClassPage[] = [
         'Contact is controlled at all times. The aim is skill and confidence, never hurting a partner.' ] },
       { h: 'Coached by Jason', p: [
         'The class is taught by ETG owner Jason Galyean, a 2nd degree Brazilian Jiu-Jitsu black belt, former professional MMA fighter and two-time British champion. Like every ETG coach, he is DBS checked.' ] },
-      { h: 'Pairs well with Jiu-Jitsu and wrestling', p: [
-        'Kids unlimited membership covers Kids MMA, Kids Jiu-Jitsu and Kids Wrestling, so children can train up to six times a week and build a complete set of skills.' ] },
+      { h: 'Pairs well with Brazilian Jiu-Jitsu and wrestling', p: [
+        'Kids unlimited membership covers Kids MMA, Kids Brazilian Jiu-Jitsu and Kids Wrestling, so children can train up to six times a week and build a complete set of skills.' ] },
     ],
     expect: ['Warm-up games and movement skills', 'Punches and kicks on pads with good technique', 'Takedowns and ground control', 'Discipline, respect and self-control throughout'],
     faqs: [
@@ -240,7 +240,7 @@ export const classes: ClassPage[] = [
       { h: 'Coached by Dennisa', p: [
         'Kids Wrestling is taught by Dennisa Macovei on Wednesdays and Fridays at 5pm. Like every ETG coach, she is DBS checked.' ] },
       { h: 'A base for every other sport', p: [
-        'Wrestling makes children better at Jiu-Jitsu and MMA, and the strength and coordination carry over to football, rugby and gymnastics. Kids unlimited membership covers wrestling, Jiu-Jitsu and MMA.' ] },
+        'Wrestling makes children better at Brazilian Jiu-Jitsu and MMA, and the strength and coordination carry over to football, rugby and gymnastics. Kids unlimited membership covers wrestling, Brazilian Jiu-Jitsu and MMA.' ] },
     ],
     expect: ['Wrestling warm-ups, tumbling and balance games', 'Stance, grips and takedowns taught step by step', 'Drills with partners of a similar size', 'Lots of movement and plenty of encouragement'],
     faqs: [
