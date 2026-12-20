@@ -182,3 +182,40 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .swipe-row.swipe-top{align-items:flex-start}
   .swipe-row.swipe-top>*{flex-basis:86%}
 }
+/* Phone layout pass 2 */
+@media (max-width:1000px){
+  .split>aside{order:-1}
+  .side{position:static}
+}
+@media (max-width:640px){
+  .section{padding-top:64px}
+  .section-m,#classes,#timetable{padding-top:64px !important}
+  .h2{margin-bottom:20px}
+  .footer{margin-top:64px}
+  .ttrow{display:grid !important;grid-template-columns:74px minmax(0,1fr) auto;gap:0 10px !important;padding:10px 14px !important;align-items:center}
+  .ttrow>.disp{grid-row:1 / span 2;width:auto !important;font-size:20px !important}
+  .ttrow>div:nth-child(2){grid-column:2;grid-row:1}
+  .ttrow>div:nth-child(2) a{padding:2px 0 !important}
+  .ttrow>div:nth-child(2)>div:first-child{font-size:16px !important}
+  .ttrow .ttwho{grid-column:2;grid-row:2;justify-self:start;border:0 !important;padding:0 !important;color:var(--gold) !important;font-size:12px !important}
+  .ttrow>a{grid-column:3;grid-row:1 / span 2}
+  .steps{gap:14px !important;margin-bottom:26px !important}
+  .steps li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:8px;align-items:start}
+  .steps li>.disp{grid-row:1 / span 2;font-size:34px !important;line-height:1}
+  .steps li>div:nth-child(2){margin:0 0 2px !important;font-size:17px !important}
+  .band-btns{display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important}
+  .band-btns .btn{padding:0 10px;font-size:15px;text-align:center;justify-content:center}
+  .band-btns .btn:first-child{grid-column:1 / -1}
+  .fb-mosaic{display:none}
+  .fb-left{gap:0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px 20px;padding-top:40px}
+  .footer-grid>div:first-child{grid-column:1 / -1}
+  .footer-grid>div:nth-child(2){grid-row:span 2}
+}
+@media (max-width:380px){.band-btns{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .band-btns{grid-template-columns:1fr}
+  [role="tablist"][aria-label="Day"]{flex-wrap:nowrap !important;gap:6px !important}
+  [role="tablist"][aria-label="Day"] .pill{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;text-align:center;justify-content:center}
+}
+@media (max-width:360px){.mbar{gap:6px;padding-left:10px;padding-right:10px}.mbar .btn{font-size:14px;padding:0 6px;min-width:0}.mbar .btn-gold{flex:1.5}}
