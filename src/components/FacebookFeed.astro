@@ -1,17 +1,28 @@
 ---
-import { FACEBOOK, INSTAGRAM } from '../data/site';
+import { FACEBOOK, INSTAGRAM, img } from '../data/site';
+const shots = [
+  { src: 'mma', alt: 'ETG members after a No-Gi and MMA session in Ipswich' },
+  { src: 'kidsjj', alt: 'Kids Brazilian Jiu-Jitsu class at ETG Ipswich' },
+  { src: 'women', alt: 'ETG coaches with young members on the mats in Ipswich' },
+  { src: 'k1', alt: 'K1 kickboxing class at ETG Ipswich' },
+];
 const src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(FACEBOOK) +
   '&tabs=timeline&width=500&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
 ---
 <section id="photos" class="wrap section">
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
-    <div>
-      <p class="eyebrow">On Facebook</p>
-      <h2 class="disp h2" style="margin-bottom:14px">Life at the gym</h2>
-      <p style="margin:0 0 24px;color:var(--muted);font-size:17px;max-width:520px">Photos from classes, gradings and competition days, posted by the team. Our latest Facebook posts, updated as we share them.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <a class="btn btn-gold" href={`${FACEBOOK}/photos`} target="_blank" rel="noopener">See all our photos</a>
-        <a class="btn btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a>
+  <div class="fb-grid">
+    <div class="fb-left">
+      <div>
+        <p class="eyebrow">On Facebook</p>
+        <h2 class="disp h2" style="margin-bottom:14px">Life at the gym</h2>
+        <p style="margin:0 0 24px;color:var(--muted);font-size:17px;max-width:560px">Photos from classes, gradings and competition days, posted by the team. Our latest Facebook posts, updated as we share them.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-gold" href={`${FACEBOOK}/photos`} target="_blank" rel="noopener">See all our photos</a>
+          <a class="btn btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="fb-mosaic">
+        {shots.map((m) => <img src={img(m.src)} alt={m.alt} loading="lazy" />)}
       </div>
     </div>
     <div class="card fb-box" id="fb-box" data-src={src}>
