@@ -9,6 +9,7 @@ import ClassCards from '../components/ClassCards.astro';
 import CoachCards from '../components/CoachCards.astro';
 import PostCards from '../components/PostCards.astro';
 import TikTok from '../components/TikTok.astro';
+import FacebookFeed from '../components/FacebookFeed.astro';
 import { posts } from '../data/posts';
 import { url, img, doors, week, plans, reviews, faqs, classLinks, SCHEDULE, PHONE, WHATSAPP, MAPS, GOOGLE_REVIEWS, RATING, EMAIL } from '../data/site';
 
@@ -148,6 +149,8 @@ const changes = {
     ))}
   </div>
 </section>
+
+<FacebookFeed />
 
 <section class="wrap section">
   <div class="card" style="padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;align-items:center;background:#121212">

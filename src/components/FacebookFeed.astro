@@ -1,0 +1,39 @@
+---
+import { FACEBOOK, INSTAGRAM } from '../data/site';
+const src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(FACEBOOK) +
+  '&tabs=timeline&width=500&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
+---
+<section id="photos" class="wrap section">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
+    <div>
+      <p class="eyebrow">On Facebook</p>
+      <h2 class="disp h2" style="margin-bottom:14px">Life at the gym</h2>
+      <p style="margin:0 0 24px;color:var(--muted);font-size:17px;max-width:520px">Photos from classes, gradings and competition days, posted by the team. Our latest Facebook posts, updated as we share them.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-gold" href={`${FACEBOOK}/photos`} target="_blank" rel="noopener">See all our photos</a>
+        <a class="btn btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="card fb-box" id="fb-box" data-src={src}>
+      <a href={FACEBOOK} target="_blank" rel="noopener" style="font-weight:700">See our latest posts on Facebook</a>
+    </div>
+  </div>
+</section>
+<script is:inline>
+  // Load Facebook's feed only when the section is about to scroll into view.
+  (function () {
+    var box = document.getElementById('fb-box');
+    if (!box) return;
+    var load = function () {
+      var f = document.createElement('iframe');
+      f.src = box.dataset.src; f.title = 'Embrace The Grind on Facebook'; f.loading = 'lazy';
+      f.width = '500'; f.height = '640'; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0');
+      f.allow = 'encrypted-media; picture-in-picture; web-share';
+      f.style.cssText = 'border:0;overflow:hidden;width:100%;max-width:500px;height:640px;border-radius:10px;background:#fff';
+      box.innerHTML = ''; box.appendChild(f);
+    };
+    if (!('IntersectionObserver' in window)) return load();
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+    io.observe(box);
+  })();
+</script>

@@ -111,3 +111,4 @@ details[open] .plus{transform:rotate(45deg)}
 .tiktok-box{padding:clamp(12px,2vw,24px);min-height:160px;display:flex;justify-content:center;align-items:center;overflow:hidden}
 .tiktok-box blockquote{width:100%}
 .tiktok-box blockquote a{font-weight:700}
+.fb-box{padding:clamp(10px,2vw,18px);min-height:160px;display:flex;justify-content:center;align-items:center;overflow:hidden}
