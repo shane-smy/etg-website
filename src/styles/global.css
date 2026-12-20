@@ -164,3 +164,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .tt td:nth-child(n+3){padding-top:0;color:var(--muted);font-size:14px}
   .tt td:nth-child(2) a{padding:6px 0}
 }
+/* On phones, long card lists become one row you swipe sideways */
+@media (max-width:640px){
+  .swipe-row{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px !important;margin-left:-20px;margin-right:-20px;padding:0 20px 10px;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .swipe-row::-webkit-scrollbar{display:none}
+  .swipe-row>*{flex:0 0 82%;scroll-snap-align:start;min-width:0}
+}

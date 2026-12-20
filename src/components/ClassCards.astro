@@ -1,9 +1,9 @@
 ---
 import { url, img, type Card } from '../data/site';
-interface Props { cards: Card[] }
-const { cards } = Astro.props;
+interface Props { cards: Card[]; swipe?: boolean }
+const { cards, swipe = false } = Astro.props;
 ---
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<div class:list={['grid', swipe && 'swipe-row']} style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
   {cards.map((c) => (
     <article class="card" style="overflow:hidden;display:flex;flex-direction:column">
       {c.img

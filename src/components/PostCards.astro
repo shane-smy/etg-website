@@ -1,11 +1,11 @@
 ---
 import { url, img } from '../data/site';
 import { fmtDate, type Post } from '../data/posts';
-interface Props { items: Post[]; level?: 'h2' | 'h3' }
-const { items, level = 'h2' } = Astro.props;
+interface Props { items: Post[]; level?: 'h2' | 'h3'; swipe?: boolean }
+const { items, level = 'h2', swipe = false } = Astro.props;
 const H = level;
 ---
-<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px">
+<div class:list={['grid', swipe && 'swipe-row']} style="grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px">
   {items.map((p) => (
     <article class="card" style="overflow:hidden;display:flex;flex-direction:column">
       <a href={url(`/post/${p.slug}/`)} tabindex="-1" aria-hidden="true"><img src={img(p.image)} alt="" width={p.w} height={p.h} loading="lazy" style="width:100%;height:200px;object-fit:cover" /></a>

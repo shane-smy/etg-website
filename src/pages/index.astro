@@ -59,7 +59,7 @@ const changes = {
   </div>
   {doors.map((d, i) => (
     <div role="tabpanel" id={`panel-${d.id}`} aria-labelledby={`tab-${d.id}`} hidden={i !== 0} class="grid">
-      <ClassCards cards={d.classes} />
+      <ClassCards cards={d.classes} swipe />
       <p style="margin:6px 0 0"><a href={url(d.href)} style="font-weight:700">All {d.label.toLowerCase()} classes →</a></p>
     </div>
   ))}
@@ -139,7 +139,7 @@ const changes = {
     <div><p class="eyebrow">Don't just take our word for it</p><h2 class="disp h2" style="margin-bottom:0">What members say</h2></div>
     <a class="btn btn-ghost" href={GOOGLE_REVIEWS} target="_blank" rel="noopener">Read all {RATING.count} Google reviews ({RATING.score} ★)</a>
   </div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))">
+  <div class="grid swipe-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))">
     {reviews.map((r) => (
       <figure class="card" style="margin:0;padding:26px;display:flex;flex-direction:column;gap:14px">
         <div style="color:var(--gold);letter-spacing:3px" aria-label="5 stars">★★★★★</div>
@@ -169,7 +169,7 @@ const changes = {
 <section id="prices" class="wrap section">
   <p class="eyebrow">Memberships</p>
   <h2 class="disp h2">Simple prices</h2>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+  <div class="grid swipe-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
     {homePlans.map((p) => (
       <div class="card" style={`padding:26px;${p.hi ? 'background:#1F1A10;border:1.5px solid var(--gold)' : ''}`}>
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-weight:700;font-size:17px">{p.name}</span>{p.badge && <span class="tag">{p.badge}</span>}</div>
@@ -191,7 +191,7 @@ const changes = {
     <div><p class="eyebrow">From the blog</p><h2 class="disp h2" style="margin-bottom:0">Advice from the mats</h2></div>
     <a class="btn btn-ghost" href={url('/blog/')}>All articles</a>
   </div>
-  <PostCards items={posts.slice(0, 3)} level="h3" />
+  <PostCards items={posts.slice(0, 3)} level="h3" swipe />
 </section>
 
 <section class="wrap section">
