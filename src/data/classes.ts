@@ -206,7 +206,7 @@ export const classes: ClassPage[] = [
     description: 'Kids MMA classes in Ipswich on Tuesday and Thursday at 5:30pm. Safe, fun striking and grappling with DBS-checked coaches. First class free.',
     eyebrow: 'Kids classes · Ipswich', h1: 'Kids MMA in Ipswich',
     intro: 'Safe, fun striking and grappling for children, coached by a former professional fighter. Tuesdays and Thursdays in Ipswich.',
-    img: 'kidsmma', imgAlt: 'Kids MMA class at ETG Ipswich',
+    img: 'kidsmma', imgAlt: 'Coach Jason with the Kids MMA class at ETG Ipswich',
     match: ['Kids MMA'], level: 'Kids, no experience needed', wear: 'T-shirt and shorts or joggers for the first class.',
     body: [
       { h: 'What is Kids MMA?', p: [
