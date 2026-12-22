@@ -149,5 +149,6 @@ export const nav = [
   { label: 'Timetable', href: '/timetable/' },
   { label: 'Prices', href: '/prices/' },
   { label: 'Coaches', href: '/coaches/' },
+  { label: 'Shop', href: '/shop/' },
   { label: 'About', href: '/about/' },
 ];

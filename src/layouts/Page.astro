@@ -12,8 +12,9 @@ interface Props {
   image?: string; imageAlt?: string; imageRatio?: string;
   faqs?: Faq[]; faqHeading?: string;
   secondary?: { label: string; href: string };
+  primary?: { label: string; href: string };
 }
-const { title, description, crumbs = [], eyebrow, h1, intro, image, imageAlt = '', imageRatio, faqs = [], faqHeading, secondary } = Astro.props;
+const { title, description, crumbs = [], eyebrow, h1, intro, image, imageAlt = '', imageRatio, faqs = [], faqHeading, secondary, primary = { label: 'Book your free class', href: '#book' } } = Astro.props;
 const abs = (p: string) => new URL(url(p), Astro.site).href;
 const trail = [{ label: 'Home', href: '/' }, ...crumbs];
 const extraSchema: object[] = [{
@@ -38,7 +39,7 @@ if (faqs.length) extraSchema.push({
           <h1 class="disp">{h1}</h1>
           <p class="lead">{intro}</p>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">
-            <a class="btn btn-gold btn-lg" href="#book">Book your free class</a>
+            <a class="btn btn-gold btn-lg" href={primary.href}>{primary.label}</a>
             {secondary && <a class="btn btn-ghost btn-lg" href={secondary.href.startsWith('#') ? secondary.href : url(secondary.href)}>{secondary.label}</a>}
           </div>
           <p style="margin:20px 0 0;font-size:15px;color:var(--soft)"><span style="color:var(--gold);letter-spacing:3px" aria-hidden="true">★★★★★</span> <strong>{RATING.score}</strong> from {RATING.count} Google reviews · All coaches DBS checked</p>

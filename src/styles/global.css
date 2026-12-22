@@ -219,3 +219,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   [role="tablist"][aria-label="Day"] .pill{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;text-align:center;justify-content:center}
 }
 @media (max-width:360px){.mbar{gap:6px;padding-left:10px;padding-right:10px}.mbar .btn{font-size:14px;padding:0 6px;min-width:0}.mbar .btn-gold{flex:1.5}}
+/* Shop */
+.shop-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:8px}
+.shop-how>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:15px;color:var(--muted);line-height:1.5}
+.shop-how .disp{display:block;color:var(--gold);font-size:28px;margin-bottom:6px}
+.shop-how strong{display:block;color:var(--text);font-size:16px}
+.shop-cat{margin-top:56px}
+.shop-card{overflow:hidden;display:flex;flex-direction:column}
+.shop-img{width:100%;aspect-ratio:1/1;object-fit:cover;flex-direction:column;gap:6px;text-align:center;padding:16px;box-sizing:border-box;background:repeating-linear-gradient(135deg,#1c1c1c 0 14px,#202020 14px 28px)}
+.shop-img span{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:22px;color:#6F6B63;line-height:1.1}
+.shop-img small{font-size:12px;color:#8E8A82}
+.shop-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex-grow:1}
+.shop-body h3{margin:0;font-size:19px}
+.shop-price{margin:0;color:var(--gold);font-weight:700;font-size:16px}
+.shop-blurb{margin:0;color:var(--muted);font-size:15px;line-height:1.5;flex-grow:1}
+.shop-pick{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+.order-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;align-items:start}
+.order-items{list-style:none;margin:0 0 12px;padding:0}
+.order-items li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.order-rm{background:none;border:0;color:var(--gold);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+#order-form{min-width:0;position:relative}
+@media (max-width:640px){.shop-how{grid-template-columns:1fr;gap:10px}.shop-how>div{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px;padding:14px 16px}.shop-how .disp{grid-row:1 / span 2;margin:0}.shop-cat{margin-top:40px}}

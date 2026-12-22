@@ -1,0 +1,158 @@
+---
+import Page from '../layouts/Page.astro';
+import { products, ORDER_EMAIL } from '../data/shop';
+import { img, PHONE, PHONE_TEXT, WHATSAPP, type Faq } from '../data/site';
+const cats = [...new Set(products.map((p) => p.category))];
+const sfaqs: Faq[] = [
+  { q: 'How do I pay?', a: 'You pay at the gym when you collect your order. Nothing is charged online.' },
+  { q: 'How do I get my order?', a: 'All orders are collected from the gym at 11 Bailey Close, Ipswich. We will message you when yours is ready.' },
+  { q: 'How long does an order take?', a: 'It depends on what is in stock. We will confirm availability and a collection date when we reply to your order.' },
+  { q: 'I am not sure what size I need.', a: 'Add a note to your order or ask a coach at your next class, and we will help you choose.' },
+  { q: 'Do I need a gi for my first class?', a: 'No. Sportswear is fine for your first classes. Speak to a coach before buying a gi.' },
+];
+---
+<Page title="ETG Shop | BJJ Gis, T-Shirts and Fight Kit | Embrace The Grind Ipswich"
+  description="Order Embrace The Grind kit: club t-shirts, hoodies, BJJ gis, rash guards, fight shorts and gloves. Order online, then pay and collect at the gym in Ipswich."
+  eyebrow="ETG shop" h1="ETG kit and merchandise"
+  intro="Club clothing, gis and fight kit for members. Order here, then pay and collect at the gym."
+  faqs={sfaqs} faqHeading="Ordering questions" primary={{ label: 'Go to your order', href: '#order' }} secondary={{ label: 'Browse the kit', href: '#kit' }}>
+  <section id="kit" class="wrap section">
+    <div class="shop-how">
+      <div><span class="disp">01</span><strong>Choose your kit</strong> Pick a size and add it to your order.</div>
+      <div><span class="disp">02</span><strong>Send your order</strong> It goes straight to the gym.</div>
+      <div><span class="disp">03</span><strong>Pay and collect</strong> We message you when it is ready at the gym.</div>
+    </div>
+    {cats.map((cat) => (
+      <div class="shop-cat">
+        <h2 class="disp h2">{cat}</h2>
+        <div class="grid swipe-row" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))">
+          {products.filter((p) => p.category === cat).map((p) => (
+            <article class="card shop-card" data-product={p.id} data-name={p.name} data-price={p.price}>
+              {p.img
+                ? <img src={img(p.img)} alt={p.name} loading="lazy" class="shop-img" />
+                : <div class="ph shop-img" role="img" aria-label={`${p.name}: photo coming soon`}><span>{p.name}</span><small>Photo coming soon</small></div>}
+              <div class="shop-body">
+                <h3>{p.name}</h3>
+                <p class="shop-price">{p.price || 'Price to be confirmed'}</p>
+                <p class="shop-blurb">{p.blurb}</p>
+                <div class="shop-pick">
+                  <label class="fl">Size
+                    <select data-size aria-label={`${p.name} size`}>{p.sizes.map((s) => <option>{s}</option>)}</select>
+                  </label>
+                  <label class="fl">Qty
+                    <select data-qty aria-label={`${p.name} quantity`}>{[1, 2, 3, 4, 5].map((n) => <option>{n}</option>)}</select>
+                  </label>
+                </div>
+                <button type="button" class="btn btn-ghost" data-add>Add to order</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section id="order" class="wrap section">
+    <div class="card" style="padding:clamp(22px,5vw,48px)">
+      <p class="eyebrow">Your order</p>
+      <h2 class="disp h2" style="margin-bottom:14px">Order form</h2>
+      <p style="margin:0 0 24px;color:var(--muted);font-size:17px;max-width:680px">Your order is sent to the gym. We will reply to confirm price and availability, and message you when it is ready to collect. You pay at the gym.</p>
+      <div class="order-grid">
+        <div>
+          <h3 style="margin:0 0 12px;font-size:17px">Items</h3>
+          <ul id="order-items" class="order-items" aria-live="polite"></ul>
+          <p id="order-empty" style="margin:0;color:var(--muted);font-size:15px">Nothing added yet. <a href="#kit">Choose your kit above.</a></p>
+        </div>
+        <form id="order-form" class="grid" style="gap:14px" data-email={ORDER_EMAIL} novalidate>
+          <label class="fl">Your name<input name="name" required autocomplete="name" /></label>
+          <label class="fl">Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+          <label class="fl">Email (optional)<input name="email" type="email" autocomplete="email" /></label>
+          <label class="fl">Notes: belt colour, sizing questions, who it is for (optional)<textarea name="notes" rows="3"></textarea></label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <button class="btn btn-gold" type="submit">Send order to the gym</button>
+          <p id="order-msg" role="status" style="margin:0;font-size:15px;min-height:22px"></p>
+          <p style="margin:0;font-size:13px;color:var(--muted)">We only use your details to arrange this order. Prefer to talk? Call Jason on <a href={PHONE}>{PHONE_TEXT}</a> or <a href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script is:inline>
+  (function () {
+    var KEY = 'etg-order';
+    var items = [];
+    try { items = JSON.parse(sessionStorage.getItem(KEY) || '[]') || []; } catch (e) { items = []; }
+    var list = document.getElementById('order-items');
+    var empty = document.getElementById('order-empty');
+    var form = document.getElementById('order-form');
+    var msg = document.getElementById('order-msg');
+    if (!list || !form) return;
+
+    function save() { try { sessionStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+    function say(text, colour) { msg.textContent = text; msg.style.color = colour || 'var(--soft)'; }
+    function render() {
+      list.innerHTML = '';
+      items.forEach(function (it, i) {
+        var li = document.createElement('li');
+        var span = document.createElement('span');
+        span.textContent = it.qty + ' × ' + it.name + ', size ' + it.size + (it.price ? ' (' + it.price + ' each)' : '');
+        var rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'order-rm'; rm.textContent = 'Remove';
+        rm.setAttribute('aria-label', 'Remove ' + it.name + ' size ' + it.size);
+        rm.addEventListener('click', function () { items.splice(i, 1); save(); render(); });
+        li.appendChild(span); li.appendChild(rm); list.appendChild(li);
+      });
+      empty.hidden = items.length > 0;
+    }
+    document.querySelectorAll('[data-add]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('[data-product]');
+        var size = card.querySelector('[data-size]').value;
+        var qty = parseInt(card.querySelector('[data-qty]').value, 10) || 1;
+        var found = items.find(function (it) { return it.id === card.dataset.product && it.size === size; });
+        if (found) found.qty += qty;
+        else items.push({ id: card.dataset.product, name: card.dataset.name, price: card.dataset.price, size: size, qty: qty });
+        save(); render(); say('');
+        var old = btn.textContent; btn.textContent = 'Added ✓';
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      });
+    });
+    function lines() { return items.map(function (it) { return it.qty + ' x ' + it.name + ', size ' + it.size + (it.price ? ' (' + it.price + ' each)' : ''); }); }
+    function mailto(f) {
+      var body = 'Order from the website\n\n' + lines().join('\n') + '\n\nName: ' + f.get('name') + '\nPhone: ' + f.get('phone') + '\nEmail: ' + (f.get('email') || '-') + '\nNotes: ' + (f.get('notes') || '-');
+      location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('ETG kit order: ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      if (!items.length) { say('Add at least one item to your order first.', '#F0A29A'); document.getElementById('kit').scrollIntoView(); return; }
+      if (!String(f.get('name')).trim() || !String(f.get('phone')).trim()) { say('Please add your name and phone number so we can contact you.', '#F0A29A'); return; }
+      if (f.get('_honey')) return;
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; say('Sending your order…');
+      var payload = {
+        _subject: 'ETG kit order: ' + f.get('name'),
+        _template: 'table', _captcha: 'false',
+        Order: lines().join('\n'),
+        Name: f.get('name'), Phone: f.get('phone'), Notes: f.get('notes') || '-',
+        Collection: 'Pay and collect at the gym'
+      };
+      if (f.get('email')) payload.email = f.get('email');
+      fetch('https://formsubmit.co/ajax/' + form.dataset.email, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.j.success) !== 'true') throw new Error('not accepted');
+          items = []; save(); render(); form.reset();
+          say('Order sent. Thank you! We will be in touch to confirm and let you know when it is ready to collect.', '#9BD6A3');
+        })
+        .catch(function () {
+          say('We could not send that automatically, so your email app is opening with the order filled in. Press send there.', '#F0A29A');
+          mailto(f);
+        })
+        .then(function () { btn.disabled = false; });
+    });
+    render();
+  })();
+</script>
